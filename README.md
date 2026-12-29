@@ -1,4 +1,4 @@
-<p align="center"><a href="docs/yonaka-mart-trailer.mp4"><img src="docs/images/festival.jpg" alt="The Yonaka Mart storefront on festival night: a crooked wooden tower above the lit shop sign, paper lanterns across the street"></a></p>
+<p align="center"><a href="https://youtu.be/RkDD5G2WSj8"><img src="docs/images/festival.jpg" alt="The Yonaka Mart storefront on festival night: a crooked wooden tower above the lit shop sign, paper lanterns across the street"></a></p>
 
 <h1 align="center">Yonaka Mart 夜中マート</h1>
 
@@ -6,7 +6,7 @@
 
 <p align="center">
 <b><a href="https://github.com/KevinvdBurg/yonaka-mart/releases/latest/download/yonaka-mart.zip">Download the game</a></b> (173 MB, free)
- · <a href="docs/yonaka-mart-trailer.mp4">Watch the trailer</a> (1:52)
+ · <a href="https://youtu.be/RkDD5G2WSj8">Watch the trailer</a> (1:52)
 </p>
 
 ## Play
