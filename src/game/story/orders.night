@@ -1,0 +1,721 @@
+# Small customers. h_ = evening people, y_ = after two. Each appears once in a game, and nobody comes in twice in one evening (engine.ts).
+# A condition means they noticed something. The ones with night>=12 are kept back, so the last nights are never empty.
+== h_taxi1
+> taxi
+taxi: I've got the meter off and ten minutes. That's a holiday.
+want taxi: Something I can eat with one hand. The other one's for the wheel.
+  hint Food you can bite straight from your hand. A bowl would end up in his lap.
+  hint Start at the rice board, or the hot case on the counter.
+  hint An onigiri or a steamed bun. Melon bread or dango would do.
+  + onigiri_* nikuman pan_melon dango
+    taxi: [quality=2?Good corners on that. You could steer with corners like that.][quality=1?Perfect. Didn't even take my glove off.][quality=0?It's a bit out of true. So's the cab. We'll get there.]
+  ~ oden_* bento bento_hot
+    taxi: Not on the coast road, I won't.
+  ~ *
+    taxi: Is that a one-hander?
+taxi: Years, I've driven past here. This last one there was never a light on. You get tired of talking to the meter.
+< taxi
+== h_taxi2 {night>=5}
+> taxi
+taxi: Picked up a fare last night. Very polite, gave me the address. When I looked round, the seat was wet and there was nobody in it.
+want taxi: Exact change on the armrest, though. I'll have something for the nerves.
+  scroll I'll have something for the nerves. That wet passenger wasn't there when I looked round.
+  hint Drivers settle their nerves with something from a cup.
+  hint The kettle and the coffee machine are behind the counter.
+  hint Tea is the calmer one. He'll take coffee too.
+  + tea_cup
+    set wet_fare
+    taxi: [quality=2?Ahh. That's how it should be. You know, the coins were dry.][quality=1?Ahh. You know, the coins were dry.][quality=0?Good job I'm not driving with that. You know, the coins were dry.]
+  + coffee_cup
+    set wet_fare
+    taxi: [quality=2?That's proper coffee. It won't settle them. It'll get me home.][quality=1?That won't settle them. It'll get me home faster.][quality=0?I've had stranger cups at the rank. It'll get me home.]
+  ~ *
+    taxi: I was thinking of a cup of something.
+< taxi
+== h_taxi3 {wet_fare&night>=9}
+> taxi
+taxi: That wet passenger's a regular now. We don't talk. I've started putting a towel down.
+want taxi: Which reminds me. I need a new one.
+  scroll I need a new one for the back seat. The wet passenger's a regular now.
+  hint He has been putting one down for the wet passenger.
+  hint Look on the shelf with the candles and the hats.
+  hint A towel.
+  + towel
+    taxi: That's a nice one. She'll notice.
+  ~ *
+    taxi: It's for the seat.
+< taxi
+== h_nurse3 {own:clock}
+> nurse
+nurse: Your clock's wrong.
+me: Eleven minutes. Always the same eleven.
+nurse: Eleven whole minutes that don't count? I'll have those.
+want nurse: And a coffee, to go in them.
+  scroll A coffee, to go in my eleven minutes.
+  hint You pour this one yourself, behind the counter.
+  hint It's the coffee machine, not the kettle.
+  hint Pour a cup of coffee and give it to the nurse.
+  + coffee_cup
+    nurse: [quality=2?That's worth all eleven. See you.][quality=1?See you in eleven minutes.][quality=0?That's a nine-minute cup. I'll look at the wall for the other two.]
+  ~ *
+    nurse: Coffee. The minutes are going.
+< nurse
+== h_baker1
+> baker
+baker: I start baking at three. I haven't been awake at the same time as other people since I was twenty.
+want baker: Can I have some bread that I didn't make?
+  hint Only one kind of bread on your shelves, and it has a sweet crust.
+  hint Look in the cold case, by the bentos.
+  hint Melon bread.
+  + pan_melon
+    baker: Melon bread. The crust's cracked, and it isn't my fault. Marvellous.
+  ~ *
+    baker: It has to be bread. I need to criticise it.
+< baker
+== h_baker2 {night>=6}
+> baker
+baker: Someone leaves a coin on my windowsill at four in the morning, and takes one roll. Tiny footprints. Stone.
+want baker: I'd like to leave something out for them. What would they like?
+  scroll I'd like to leave something out for the stone feet on my windowsill. What would they like?
+  hint Stone prints like that followed a child in a yellow raincoat.
+  hint Think of a child out at four: something to eat, or warm hands.
+  hint A rice ball, a bun, something sweet, or gloves.
+  + dango mikan pudding nikuman onigiri_* gloves
+    set sill
+    baker: [quality=2?That's neat work. I'll put it on the sill.][quality=1?Yes. I'll put it on the sill.][quality=0?Ha! They'll know I didn't make it. I'll put it on the sill.]
+  ~ *
+    baker: Hmm. Would you be pleased to find that?
+< baker
+== h_baker3 {own:steamer}
+> baker
+baker: I could smell your buns from my own ovens. I've come to be jealous in person.
+want baker: One. For research.
+  scroll One of your steamed buns. For research.
+  hint The new steamer by the till is what gave you away.
+  hint Take one from the hot case on the counter.
+  hint A steamed bun.
+  + nikuman
+    baker: ...Damn.
+  ~ *
+    baker: The buns. Don't toy with me.
+yen 200
+< baker
+== h_singer1
+> singer
+singer: You won't know me, love. I had a song once. It was in lifts.
+want singer: Something sour, for the voice. The sourer the better.
+  hint The sour things here are a pickle inside rice, or a fruit.
+  hint Try the rice board, or the cold case.
+  hint A plum onigiri. A mikan will do too.
+  + onigiri_plum
+    set sour
+    singer: [quality=2?Ohhh. It holds its shape, and there's the high note.][quality=1?Ohhh. There's the high note.][quality=0?It's coming apart, love. So did my second album. There's the note.]
+  + mikan
+    set sour
+    singer: Sweet, then sour. Like the second verse.
+  ~ *
+    singer: That would put me to sleep, and I sing ballads.
+< singer
+== h_singer2 {own:radio}
+> singer
+_: The radio is playing something slow, with strings.
+singer: ...That's me. That's my song. It was in lifts, love.
+ask singer: Did you do this?
+  - "The radio chose it."
+    singer: Forty years, and it chose me.
+  - "What's it called?"
+    singer: "I'll Leave the Light On". ...Well, there you are.
+want singer: I'll have a tea, and sit down until it's over. Shh. This is the good bit.
+  hint You make this one yourself, while the song is still on.
+  hint The kettle is behind the counter, near the stairs.
+  hint Pour a cup of tea and give it to the singer.
+  + tea_cup
+    singer: [quality=2?Lovely. Now listen. That's me breathing in.][quality=1?Listen. That's me breathing in.][quality=0?Somebody jogged your arm. Listen. That's me breathing in.]
+  ~ *
+    singer: Tea. Quietly.
+yen 200
+< singer
+== h_singer3 {own:jukebox}
+> singer
+singer: You've got a jukebox. I'm on it. B-side of number nineteen. I've put in all my change.
+want singer: I'll need something cold. It's a long song.
+  hint Everything in the drinks fridge comes out cold.
+  hint Any bottle from the drinks fridge will do. A bag of ice won't.
+  hint Ramune, milk, barley tea or Peach Water.
+  + tea_bottle ramune milk_bottle peach_drink
+    singer: To B-sides.
+  ~ *
+    singer: Something wet.
+yen 200
+< singer
+== h_granny1 {night>=3}
+> granny
+granny: My grandson has sent me a telephone, dear. It has no buttons. I've been stroking it, and it's rung him twice.
+want granny: He says it's run out. What do telephones eat?
+  scroll My telephone's run out. What do telephones eat?
+  hint Telephones run on power, and this one has none left.
+  hint Look on the shelf with the candles and soap.
+  hint Batteries.
+  + batteries
+    granny: I'll leave a couple beside it.
+  ~ *
+    granny: It's a small telephone.
+< granny
+== h_granny2 {own:plant}
+> granny
+granny: That plant's thirsty. Don't look at me like that. It told me.
+granny: I've given it a drop of my sake. It's perked right up.
+want granny: Now something for the gardener. The wobbly one.
+  scroll Something for the gardener. The wobbly one. I'm the gardener.
+  hint One wobbler soaks in broth. Another shakes when a train goes by.
+  hint Look in the oden pot or the cold case.
+  hint Konnyaku from the pot, or a custard pudding.
+  + oden_konnyaku
+    granny: [quality=2?Look at it go. You could set a clock by that.][quality=1?Look at it go.][quality=0?Half of it's going one way and half the other. Look at it!]
+  + pudding
+    granny: That's a wobble, too.
+  ~ *
+    granny: It doesn't wobble.
+yen 200
+< granny
+== h_student1 {night>=6}
+> student
+student: I'm not studying. I came here to not study. It's going really well.
+want student: Got anything to read that isn't on the syllabus?
+  hint There's reading by the window that no teacher set.
+  hint Try the rack under the window.
+  hint A magazine or yesterday's paper.
+  + newspaper
+    student: Oh good, it's old. Nothing I can do about any of it.
+  + magazine
+    student: "Ten ways to relax." I'll do all ten. I'll do them by two.
+  ~ notebook
+    student: That's to write in. That's how it starts.
+  ~ *
+    student: I can't read that. I've tried. I read everything when I'm meant to be studying.
+< student
+== h_student2 {own:kotatsu}
+> student
+student: Is that a kotatsu? In a SHOP? I'm getting under it, and I'm not coming out.
+want student: I live here now. Please send mikan.
+  hint It's a fruit, and it peels in one piece, nearly.
+  hint Look in the cold case, by the bentos.
+  hint A mikan.
+  + mikan
+    student: Tell my mother I was happy.
+  ~ *
+    student: You can't have a kotatsu without mikan. It's the law.
+yen 200
+< student
+== h_student3 {own:lamp}
+> student
+student: Who put the lamp there? That's the best corner in town. I read four pages by accident.
+want student: Hot tea, please. I may be some time.
+  hint The cold barley tea won't do. This one you have to make.
+  hint Use the kettle behind the counter, near the stairs.
+  hint Pour a cup of tea.
+  + tea_cup
+    student: [quality=2?Mm? Oh. That's a nice cup. Page six.][quality=1?Mm? Oh. Thanks. Page six.][quality=0?Mm? Is that all of it, or too much of it? Page six.]
+  ~ *
+    student: Tea?
+yen 100
+< student
+== h_office2 {night>=2&night<8}
+> taxi
+taxi: The man with the egg, I drive him home when it rains. He always has me leave the door open a second after he's got out. For nobody.
+want taxi: Something with a hole in it. Long story. I've got a bet on with my dispatcher.
+  hint A fish cake can be made with a tunnel right through it.
+  hint It's in the oden pot, on the counter.
+  hint Oden with chikuwa.
+  + oden_chikuwa
+    taxi: [quality=2?Ha! You can see right through. That's five hundred yen he owes me.][quality=1?Ha! That's five hundred yen he owes me.][quality=0?It's squashed. There's still a hole. He still owes me five hundred.]
+  ~ *
+    taxi: Where's the hole?
+< taxi
+== h_nurse4 {tani&night>=8}
+> nurse
+nurse: Mr. Tani went home. Walked out by himself. Said a train had come for him, and it was very comfortable.
+nurse: I checked. He's home. He's fine. There's no train to his house.
+want nurse: I'd like something sweet, and I'd like not to think about it.
+  hint Your sweet things are all kept cold, and none of them takes any work.
+  hint Try the cold case, or the drinks fridge.
+  hint A pudding or dango. Melon bread, a mikan or ramune would do.
+  + pudding dango pan_melon mikan ramune
+    nurse: Mm. What train?
+  ~ *
+    nurse: Sweeter than that.
+< nurse
+== h_baker4 {sill&night>=10}
+> baker
+baker: The stone footprints left me something. A pebble. It's been warm for a week.
+want baker: Give me the plainest thing you make. That's how you tell.
+  hint The baker means a thing shaped here by hand, with nothing tucked inside.
+  hint Go to the rice board behind the counter, and choose salt.
+  hint A plain salt onigiri.
+  + onigiri_plain
+    baker: [quality=2?...You should be up at three, with me.][quality=1?Good salt. Bit tight in the middle.][quality=0?I'd put that at the back of the tray. ...I'd eat it first, though.]
+  ~ *
+    baker: Plainer.
+< baker
+== h_singer4
+> singer
+singer: I used to teach singing, love. Mostly to people who wanted the room for its piano.
+want singer: Something cold and fizzy. I like to feel it go up my nose.
+  hint One bottle here has a marble holding the bubbles in.
+  hint Look in the drinks fridge.
+  hint Ramune.
+  + ramune
+    singer: Ooh. That's a top C.
+  ~ *
+    singer: Bubbles. I want to regret it.
+< singer
+== h_singer5 {night>=5}
+> singer
+singer: The karaoke place let me go. I corrected a customer.
+want singer: I'll have something sweet. On a stick, so I can conduct.
+  hint Three sweet things can share one handle.
+  hint Look in the cold case, by the bentos.
+  hint Dango.
+  + dango
+    singer: And ONE, two, three. All gone.
+  ~ *
+    singer: You couldn't conduct with that.
+< singer
+== h_granny3
+> granny
+granny: I've come for my gloves. I left them somewhere in 1960.
+want granny: I'll take any that fit.
+  scroll I've come for my gloves. I'll take any that fit.
+  hint You sell them folded away with the warm things.
+  hint Look on the shelf with the towels and candles.
+  hint A pair of gloves.
+  + gloves
+    granny: These aren't them. They're better. Don't tell the others.
+  ~ *
+    granny: Not on my hands.
+< granny
+== h_granny4 {night>=5}
+> granny
+granny: Everything I cook tastes of soap, dear. My son says it's the pan. It's the soap.
+want granny: I've used it all up. I'd better have some more.
+  scroll I've used up all my soap. I'd better have some more.
+  hint Think what that cooking has been tasting of.
+  hint Look on the shelf with the towels and candles.
+  hint Soap.
+  + soap
+    granny: Lovely. He's coming to dinner on Sunday.
+  ~ *
+    granny: That wouldn't lather.
+< granny
+== h_student4
+> student
+student: I've been told to get some fresh air. This is as far as I got.
+want student: Something with fruit in it. Real fruit. My mother's going to ask.
+  hint Bread named after a melon has none in it. That won't count.
+  hint Fresh fruit is kept in the cold case, next to the bentos.
+  hint A mikan.
+  + mikan
+    student: I can look her in the eye.
+  ~ pan_melon
+    student: I tried that one on her last week.
+  ~ *
+    student: She'd say that's not a fruit.
+< student
+== h_office3 {night>=5}
+> office
+office: Our lift's out. I walked down from thirty-two. I met some very nice people around nineteen.
+want office: Something to wipe my face with, please. And then I'll go and catch the bus.
+  hint After thirty-two floors of stairs, a bit of cloth is what helps.
+  hint Look on the shelf with the candles and hats.
+  hint A towel.
+  + towel
+    office: Ah. That's better. They've got a plant, on nineteen.
+  ~ oden_egg
+    office: Don't tempt me. The bus is in four minutes.
+  ~ *
+    office: I'd only smear it about.
+< office
+== h_baker5
+> baker
+baker: I've burnt my thumb. Twenty-two years, and I still pick them up to see if they're hot.
+want baker: What have you got that's frozen?
+  scroll I've burnt my thumb. What have you got that's frozen?
+  hint Only one thing in the shop is frozen, and it comes by the bag.
+  hint Look in the drinks fridge.
+  hint A bag of ice.
+  + ice
+    baker: Ahh. They were hot, by the way.
+  ~ *
+    baker: Colder than that. It's throbbing.
+< baker
+== h_baker6 {night>=6}
+> baker
+baker: My oven's got a draught. The left side comes out white and the right side comes out black.
+want baker: I only need to stick the door shut until Monday.
+  hint A thing for holding paper up will hold a door too.
+  hint Look on the shelf with the masks and fans.
+  hint Sticky tape.
+  + tape
+    baker: You never saw me buy this.
+  ~ *
+    baker: Would that stick?
+< baker
+== h_taxi4
+> taxi
+taxi: I had a man in the back tonight who wanted to go "just round". So we went round. Lovely evening.
+want taxi: Have you got anything to read at the lights? Nothing with a plot.
+  hint Some of your paper goods can be read a bit at a time.
+  hint Try the rack under the window.
+  hint A newspaper or a magazine.
+  + newspaper
+    taxi: Yesterday's news. Good. It's all worked out, then.
+  + magazine
+    taxi: Recipes. Nobody ever crashes in a recipe.
+  ~ notebook
+    taxi: I'd have to write it first.
+  ~ *
+    taxi: Is there reading on that?
+< taxi
+== h_nurse5
+> nurse
+nurse: Night shift had a birthday. There was a cake. There were eleven of us, and it was for ten.
+want nurse: So I'd like something that's all mine. Small, and in one piece.
+  scroll I'd like something that's all mine. Small, and in one piece.
+  hint Think of a sweet that nobody could cut into eleven.
+  hint It's cold, it wobbles, and it's kept by the bentos.
+  hint A custard pudding.
+  + pudding
+    nurse: Nobody look at me for three minutes.
+  ~ *
+    nurse: Someone would ask me for a bit of that.
+< nurse
+== h_taxi5 {night>=12}
+> taxi
+taxi: Everybody I pick up wants to come here. "Is it the one that's closing?" I say it's the one that's open.
+want taxi: Give me something hot for the queue at the rank. They'll want to know what they'd be missing.
+  hint It has to survive the walk to the rank and still steam.
+  hint Try the hot case or the oden pot. A heated bento works too.
+  hint A steamed bun or oden. A warm bento would do.
+  + nikuman oden_* bento_hot
+    taxi: [quality=2?They'll cry. That'll be four more of us by midnight.][quality=1?That'll be four more of us by midnight.][quality=0?I'll say it got that way in the cab. Four more of us by midnight.]
+  ~ *
+    taxi: Hot. It's got to steam up the windscreen.
+< taxi
+== h_nurse6 {night>=12}
+> nurse
+nurse: I've put you on the ward list. Under "visiting". It means they have to let you stay open.
+me: Does it?
+nurse: No. But it's on the list.
+want nurse: Coffee, please. I want to be awake for this.
+  hint The kettle's brew is too gentle for this.
+  hint Use the coffee machine behind the counter.
+  hint Pour a cup of coffee.
+  + coffee_cup
+    nurse: [quality=2?I'd like that on a drip.][quality=1?That's better than the hospital's. I'd have that written down, too.][quality=0?We'd chart that as "variable". It's still better than ours.]
+  ~ *
+    nurse: That wouldn't keep me up.
+< nurse
+== h_baker7 {night>=12}
+> baker
+baker: I heard about the fax. I got one in 1994. I told them it had fallen in the dough.
+want baker: I'll have that bread again. The one that isn't my fault.
+  hint It's the sweet one with a biscuit top.
+  hint It's in the cold case, and there's no melon in it.
+  hint Melon bread.
+  + pan_melon
+    baker: Still cracked. ...If you shut, I'd have to eat my own.
+  ~ *
+    baker: The one with no melon in it.
+< baker
+== h_singer6 {night>=12}
+> singer
+singer: They want somebody to sing outside, love, if it comes to a protest. I said I only know the one from the lifts.
+singer: They said that was perfect. Nobody can walk away from a lift.
+want singer: So it's tea. The throat's got work to do.
+  scroll Tea, please. The throat's got work to do.
+  hint The throat wants it warm, and you'll have to make it.
+  hint The kettle's behind the counter, near the stairs.
+  hint Pour a cup of tea.
+  + tea_cup
+    singer: [quality=2?Just right, love. Mi, mi, mi. There she is.][quality=1?Mi, mi, mi. There she is.][quality=0?I've sung on less. And on more. Mi, mi. There she is.]
+  ~ *
+    singer: Not before a performance.
+< singer
+== h_granny5 {night>=12}
+> granny
+granny: I'm writing to head office, dear. I've got as far as "Dear".
+want granny: Now I need something to write the rest on. Not too big. I'll only get cross.
+  scroll I need something to write the rest of my letter on. Not too big. I'll only get cross.
+  hint It's going to be a short letter, so a small piece will hold it.
+  hint Try the rack under the window, or the shelf with the masks.
+  hint A postcard. A notebook would do.
+  + postcard notebook
+    granny: "Dear. No." There. That didn't take long.
+  ~ *
+    granny: They'd never read that.
+< granny
+== h_taxi6 {night>=14}
+> taxi
+taxi: My last fare left a pair of shoes in the back. I've got them up front with me now.
+want taxi: Have you got a towel? They're dripping on the meter.
+  hint You keep cloth for drying with the household things.
+  hint Look on the shelf with the hats and candles.
+  hint A towel.
+  + towel
+    taxi: If you see a man in his socks, tell him I'm outside.
+  ~ *
+    taxi: I need to wrap them up.
+< taxi
+== h_nurse7 {night>=14}
+> nurse
+nurse: First morning off in a month. I've set the alarm for six so I can turn it off.
+want nurse: A bottle of milk for breakfast, please.
+  hint It keeps cold, with the other bottles.
+  hint Look in the drinks fridge.
+  hint A bottle of milk.
+  + milk_bottle
+    nurse: Breakfast at two in the afternoon. Lovely.
+  ~ *
+    nurse: It's for my cornflakes.
+< nurse
+== y_kappa1
+> kappa
+kappa: Shopkeeper. I am here on official river business.
+want kappa: I have one of these left. ONE. You know what it is called, and I will not be made to say it.
+  hint The kappa has one in hand. It is long and green.
+  hint It's a vegetable, kept in the cold case by the bentos.
+  hint A cucumber.
+  + cucumber
+    kappa: This never happened. I will be back on Thursday.
+  ~ *
+    kappa: Do I look as if I want that?
+< kappa
+== y_kappa2 {night>=5}
+> kappa
+kappa: Do not make me bow. If I bow, I spill. If I spill, I am weak. If I am weak, I have to be polite.
+want kappa: The dish on my head is low. Fill it. Cold.
+  hint The dish is on his head, and bubbles in it would upset him.
+  hint Look in the drinks fridge for something flat, or frozen.
+  hint Cold barley tea, or a bag of ice.
+  + tea_bottle ice
+    kappa: Ahh. I can see the whole river from here.
+  ~ ramune
+    kappa: Bubbles! In the dish?
+  ~ *
+    kappa: Wet. Cold. In the dish.
+< kappa
+== y_kappa3 {own:aquarium|own:fishbowl}
+> kappa
+kappa: You have a prisoner.
+kappa: I have spoken to your fish. He says he is fine. He says he is on nights.
+want kappa: One more cucumber. To share. Do not watch us.
+  hint They're kept by the bentos, and one will feed two.
+  hint Look in the cold case.
+  hint A cucumber.
+  + cucumber
+    kappa: He gets the thin end.
+  ~ *
+    kappa: He does not like that.
+yen 200
+< kappa
+== y_hitotsume1
+> hitotsume
+hitotsume: Tofu delivery! I've got a horn and everything. Nobody ever orders it.
+want hitotsume: Can we swap? I've had tofu every night for four hundred years.
+  hint Nearly any food would be news to him.
+  hint Something sweet or hot would do, and so would a rice ball.
+  hint A pudding, a steamed bun, any oden or an onigiri.
+  + pudding dango pan_melon ramune nikuman mikan oden_* onigiri_* bento_hot
+    hitotsume: [quality=2?It has a TASTE! And it's PRETTY!][quality=1?It has a TASTE!][quality=0?It's all crooked! It has a TASTE!]
+  ~ *
+    hitotsume: Can I eat that? I'm asking. I'd try.
+< hitotsume
+== y_hitotsume2 {night>=6}
+> hitotsume
+hitotsume: Everyone says keep an eye out! I've only GOT one!
+want hitotsume: Do you have anything that goes over a face? I'd like to be ordinary for one night.
+  hint He wants to borrow a face for the night.
+  hint Look on the shelf with the fans and bells.
+  hint A paper mask.
+  + mask_paper
+    hitotsume: It covers EVERYTHING! Everything but the eye. Nobody will notice a thing.
+  ~ *
+    hitotsume: How would I wear that?
+< hitotsume
+== y_teapot1
+> teapot
+teapot: Don't put me on the stove. I say it first now. Saves time.
+want teapot: I'm empty, is all. I served a whole temple once, and never ran dry.
+  hint A pot like this would be insulted by coffee.
+  hint The kettle's behind the counter, near the stairs.
+  hint Pour a cup of tea.
+  + tea_cup
+    teapot: [quality=2?To the brim and not over. Hear that? That's me, whistling.][quality=1?Ahh. Hear that? That's me, whistling.][quality=0?You pour like my first owner. He was four. Hear that? Whistling.]
+  ~ coffee_cup
+    teapot: Coffee? In me?
+  ~ *
+    teapot: That won't go under my lid.
+< teapot
+== y_teapot2 {night>=7}
+> teapot
+teapot: I've been dancing. I'm dented. You should see the drum.
+if room:workshop
+  ask teapot: Does that workshop of yours do dents?
+    - "Sit down. Hold still."
+      do tap_dent
+      _: The dent comes out with a pop.
+      teapot: Did a tail come out? No. You saw no tail.
+    - "Keep it. It suits you."
+      teapot: ...It does, doesn't it.
+else
+  want teapot: Have you got anything for holding a lid on?
+    hint A dented lid won't sit right, so it needs holding down.
+    hint Look on the shelf with the masks and fans.
+    hint Sticky tape.
+    + tape
+      teapot: Snug!
+    ~ *
+      teapot: It'd slide off.
+yen 200
+< teapot
+== y_lantern1 {night>=4}
+> lanternghost
+lanternghost: Boo. Sorry. I've got a rip, and it's draughty. It makes my flame lean.
+want lanternghost: Is there anything for a rip?
+  hint The lantern is made of paper, so you can mend it like a page.
+  hint The shelf with the masks and fans has things for mending.
+  hint Sticky tape, or needle and thread.
+  + tape
+    lanternghost: Ooh. Cosy.
+  + needle_kit
+    lanternghost: Hee! Hee hee! That's me you're sewing!
+  ~ *
+    lanternghost: It's still leaning.
+< lanternghost
+== y_lantern2 {prep:lanterns}
+> lanternghost
+lanternghost: Somebody's trimmed the lanterns outside. They do look smart. They're my cousins. They never write.
+want lanternghost: I'd like to take the family something. Something that burns nicely.
+  hint Think what goes inside a paper lantern, or what starts one off.
+  hint Look on the shelf with the towels and soap.
+  hint A candle. A box of matches would do, too.
+  + candle
+    set lantern_gift=candle
+    lanternghost: It's lit already! Hello, little one. You've got your uncle's nose.
+  + matches
+    set lantern_gift=matches
+    lanternghost: Forty of them, in one bed. Shh. Nobody move. Sorry, I'll carry it.
+  ~ *
+    lanternghost: Would that burn? Would it burn nicely?
+yen 200
+< lanternghost
+== y_kitsune1 {own:curtain&night>=4}
+> kitsune
+kitsune: You have hung a curtain. How tactful.
+want kitsune: My winter coat is coming in. Say one word and I will curse your kettle. I need something with teeth.
+  hint Loose fur is the trouble, and it has to be got out.
+  hint Look on the shelf with the masks and fans.
+  hint A comb.
+  + comb
+    kitsune: Not one word.
+  ~ *
+    kitsune: Teeth. Small ones. In a row.
+yen 200
+< kitsune
+== y_beto1 {own:rug&beto}
+> beto
+beto: You bought a rug. I've been up and down it twice. I hope that's all right.
+want beto: May I leave something for the next person with tired feet?
+  hint You were asked about feet before, on the night of the storm.
+  hint Look on the shelf with the candles.
+  hint A towel or a blanket. Soap would be welcome too.
+  + soap towel blanket
+    beto: By the door, please. Low down.
+  ~ *
+    beto: Lower. I mean, lower on the person.
+yen 200
+< beto
+== y_zashi1 {zashiki_friend&night>=11}
+> zashiki stockroom
+zashiki: I've put everything in order of how much I like it.
+want zashiki: You're out of the best one. Guess.
+  scroll You're out of the best thing on the shelves. Guess which.
+  hint You've guessed right for this child once before.
+  hint It's sweet. Try the cold case or the drinks fridge.
+  hint A pudding or dango. Ramune, melon bread or a mikan also work.
+  + pudding ramune dango pan_melon mikan
+    zashiki: You're getting good at this. I'll have to be more difficult.
+  ~ *
+    zashiki: That's the second worst one.
+< zashiki
+== y_umbrella {kasa}
+> hitotsume
+hitotsume: Your umbrella pulled a face at me.
+want hitotsume: Can I give it something, to make friends? What does it like?
+  scroll Can I give your umbrella something, to make friends? What does it like?
+  hint An umbrella might like dry weather, or a bit of noise.
+  hint Look on the shelf with the masks and fans.
+  hint A teru teru bozu, or a small bell.
+  + teru_bozu bell
+    hitotsume: I'll hang it on the handle while it's not looking.
+    set kasa_charm
+  ~ *
+    hitotsume: It's pretending it hasn't seen that.
+< hitotsume
+== h_granny6 {own:plum}
+> granny
+granny: Somebody has put a plum tree out across the road, dear. It's flowering in December. Nobody tell it.
+want granny: I'm going to sit and look at it. What does one eat under a plum tree?
+  hint One of your rice balls is named after it.
+  hint Look by the rice, or in the cold case for something on a stick.
+  hint A plum onigiri. Dango would do too.
+  + onigiri_plum
+    granny: [quality=2?Very smart. Pickled. Well, the tree won't know.][quality=1?Pickled. Well, it won't know.][quality=0?Pickled, and sat on, by the look of it. The tree won't know.]
+  + dango
+    granny: Three on a stick. One for me, one for the tree, one for me.
+  ~ *
+    granny: That's for eating indoors.
+yen 200
+< granny
+== h_nurse8 {own:parasol}
+> nurse
+nurse: I had my break on your red bench. Eight minutes. Nobody rang.
+want nurse: I've got nine left. Something hot to hold, so it looks as if I'm busy.
+  scroll I've got nine minutes left. Something hot to hold, so it looks as if I'm busy.
+  hint Something for two cold hands on a bench.
+  hint The counter has all the hot things.
+  hint Tea, coffee or a steamed bun.
+  + tea_cup coffee_cup nikuman
+    nurse: [quality=2?That's lovely. I mean, very busy. Do not disturb.][quality=1?Very busy. Do not disturb.][quality=0?I'll have to watch it all the way there. Very busy. Do not disturb.]
+  ~ *
+    nurse: I'd only have to put that down.
+yen 200
+< nurse
+== y_hitotsume3 {own:cathouse}
+> hitotsume
+hitotsume: I looked into the little house across the road. Somebody looked back. She's got two eyes, but she was nice about it.
+want hitotsume: She says it's a good house, and is there any milk. I only do tofu.
+  scroll The lady in the little house says it's a good house, and is there any milk. I only do tofu.
+  hint It's white, it's cold, and it comes in a bottle.
+  hint Look in the drinks fridge.
+  hint A bottle of milk.
+  + milk_bottle
+    hitotsume: Milk delivery! She ORDERED it!
+  ~ *
+    hitotsume: She'd sit on that. She wouldn't drink it.
+yen 200
+< hitotsume
+== y_lantern3 {own:streetlights}
+> lanternghost
+lanternghost: There's a whole row of new ones across the road. All lit. Nobody told me.
+want lanternghost: I'm going over to say good evening. One can't arrive with nothing. What does one bring a lantern?
+  scroll I'm going over to meet the new lanterns. One can't arrive with nothing. What does one bring a lantern?
+  hint Every one of them needs this once a night.
+  hint Look on the shelf with the towels and soap.
+  hint Matches, or a candle.
+  + matches candle
+    lanternghost: How do I look? Straight? ...I'll lean on purpose, then.
+  ~ *
+    lanternghost: They're paper. They'd have nowhere to put it.
+yen 200
+< lanternghost

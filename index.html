@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yonaka Mart</title><link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#1d2b4a;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+#msg{position:fixed;inset:0;display:grid;place-items:center;font:600 20px ui-rounded,"Hiragino Maru Gothic ProN",system-ui,sans-serif;color:#f6ecd2;pointer-events:none}
+#msg>div{display:grid;gap:18px;justify-items:center}#bar{width:min(240px,60vw);height:6px;background:#f6ecd22e;border-radius:3px;overflow:hidden}#bar::before{content:'';display:block;height:100%;background:#f2c14e;transform-origin:left;transform:scaleX(var(--part,0));transition:transform .2s linear}
+</style>
+</head>
+<body><div id="msg"><div>Yonaka Mart<div id="bar" role="progressbar" aria-label="Opening the shop" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div></div><script type="module" src="/src/main.ts"></script></body>
+</html>

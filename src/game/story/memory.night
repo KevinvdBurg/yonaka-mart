@@ -1,0 +1,327 @@
+# t_ guests bring up something wrong you gave them on an earlier night: once, on their next visit, for nothing (engine.ts, tease).
+# {wrong} is that thing, as said in the middle of a sentence: "some gloves", "a candle".
+== t_taxi
+taxi: You gave me {wrong} last time. I've told everybody at the rank. They don't believe me.
+== t_taxi2
+taxi: A fare asked me tonight, "Is that the place where you get {wrong}?" I said it depends what you ask for.
+== t_nurse
+nurse: I told the ward you'd offered me {wrong}. They've put you down as confused, but pleasant.
+== t_nurse2
+nurse: I got as far as the door and wondered if it'd be {wrong} again. I came in anyway. That's trust.
+== t_baker
+baker: You tried to sell me {wrong}. I laughed so hard a loaf sank.
+== t_baker2
+baker: I dreamt about you. I asked for flour, and you brought me {wrong}.
+== t_singer
+singer: I've put you in a song, love. It's about a woman who asks for the moon, and gets {wrong}.
+== t_singer2
+singer: Second verse, love. She asks for the stars. You come back with {wrong}.
+== t_granny
+granny: My son says I muddle things up, dear. I told him about you and {wrong}. He's stopped saying it.
+== t_granny2
+granny: You won't bring me {wrong} again, will you? No? Pity. It made a nice change.
+== t_student
+student: I had to write an essay. "A mistake I learned from." I did yours. It was {wrong}.
+== t_student2
+student: I got full marks for the essay. My teacher wants to know if {wrong} was a metaphor.
+== t_office
+office: About {wrong}, the other night. I've told nobody. Thirty-two floors, and nobody.
+== t_kappa
+kappa: You once held out {wrong} to a river official. It has gone in the report.
+== t_hitotsume
+hitotsume: Last time you showed me {wrong}! I've only got one eye, and it's seen that!
+== t_teapot
+teapot: Remember when you gave me {wrong}? I told the kettles. Oh, they boiled.
+== t_lanternghost
+lanternghost: I tried to frighten someone with the story of you and {wrong}. He said it was sweet. Sorry.
+== t_kitsune
+kitsune: I have not forgotten {wrong}. I forget nothing. I was rather charmed, if you must know.
+== t_futakuchi
+futakuchi: We still talk about the time you brought us {wrong}. She does your face.
+== t_beto
+beto: You put down {wrong} for me once. I walked round it twice. I was very touched.
+== t_zashiki
+zashiki: Guess what's funny. You, and {wrong}.
+# m_ orders that lean on something another guest said on an earlier night. Called from the nights themselves.
+== m_river
+> hitotsume
+hitotsume: The river gentleman can't come yet. The water's up, and he has to watch it.
+want hitotsume: He gave me money and said, "The usual." Then he said I wasn't to ask what it was!
+  sketch river
+  scroll The river gentleman gave me money and said, "The usual." I'm not to ask what it is!
+  hint He told you what to write in the scroll, the night you found his umbrella.
+  hint It's long and green, and it's kept by the bentos.
+  hint A cucumber.
+  + cucumber
+    hitotsume: It's GREEN! So was he, when I asked. I should've guessed.
+  ~ *
+    hitotsume: He said you'd know. He said it goes with his face.
+< hitotsume
+== m_egg
+set away_office=10
+> taxi
+taxi: The man with the egg's asleep in my cab. He went off at the second light, smiling.
+>> office cab
+set asleep=office
+show cab
+want taxi: I'd like him to wake up to something. You'd know what he thinks about on a Tuesday.
+  sketch glass
+  scroll I'd like the man with the egg to wake up to something. You'd know what he thinks about on a Tuesday.
+  hint He told you on your very first night, before he'd even sat down.
+  hint It's in the oden pot, brown all the way in. It rolls.
+  hint Oden with egg.
+  = oden_egg
+    taxi: [quality=2?That's the one.][quality=1?He'll know that smell.][quality=0?It's had a knock. He won't mind.] You take it out to him. He's only met me from behind.
+  ~ oden_*
+    taxi: He'd be polite about it. I want better than polite.
+  ~ *
+    taxi: That's not what he says in his sleep.
+go street: The cab is at the kerb, with its light on. The egg is for whoever's asleep in it.
+look cab
+ask _: He's smiling. The meter's off.
+  - Knock on the window
+    set egg_cab=knock, !asleep
+    office: I wasn't asleep. I was... Is that an egg?
+  - Set it on the dashboard
+    set egg_cab=dash
+    show cab_steam
+    wait 3
+    set !asleep
+    office: ...Tuesday?
+take oden_egg
+yen 180
+go shop: The shop door is behind you.
+< taxi
+== m_sour
+set away_singer=13
+> nurse
+nurse: The singer's lost her voice. Three hours outside head office, all of it the one from the lifts.[line8=tani? And Mr. Tani wants his line about the marble framed.]
+want nurse: She wrote you a note. It says, "Love, the one for the voice. I need it back."
+  sketch singer
+  scroll The singer's note says, "Love, the one for the voice. I need it back."
+  hint She'd just told you where they played her song.
+  hint The sourer the better, she said. Try the rice board, or the cold case.
+  hint A plum onigiri. A mikan will do too.
+  + onigiri_plum mikan
+    nurse: [quality=2?Neat as a dressing. She's not to talk. She's going to hate that.][quality=1?I'll take it to her. She's not to talk. She's going to hate that.][quality=0?She'll want to say something about the shape. She's not to talk.]
+  ~ *
+    nurse: She's drawn a face on the back, for if you got it wrong. Then it says, "SOURER."
+< nurse
+# What a regular had once comes back by name, and later as "the usual". Nobody on the screen says which it was;
+# the third hint is the guest saying it. A save from before the choice falls through to the last one.
+== m_exam
+> student
+student: I counted. I've been in here more than I've been at school. I put it on the form, under "previous study".
+if paid_student
+  student: I paid for my mother's dinner on Sunday. She asked me what I'd broken.
+if line10=annoying
+  student: You wrote that I'd be annoying. I'm keeping it up, aren't I?
+if student_usual=tea
+  want student: Can I have what I had before that exam? I want to do it properly.
+    sketch exam
+    hint That was the night they had to stay awake.
+    hint They were on chapter two with nine hours to go.
+    hint "It was tea," they say. "It's fine. I've only told everybody about it."
+    beside bag {student_bag}
+      student: A bag. After everything we've been through.
+    + tea_cup
+      student: [quality=2?There it is. I feel as if I'm about to be asked something.][quality=1?Same tea. My hands have started taking notes.][quality=0?Less of it, or more of it. The same tea, though. I'd know it.]
+    ~ *
+      student: That's not it. It was hot, and it was KIND to me.
+else
+  if student_usual=sour
+    want student: Can I have what I had before that exam? I want to do it properly.
+      sketch exam
+      hint That was the night they had to stay awake.
+      hint They were on chapter two with nine hours to go.
+      hint "The sour one," they say. "A mikan, or plum. You watched my FACE."
+      beside bag {student_bag}
+        student: A bag. After everything we've been through.
+      + mikan onigiri_plum
+        student: [quality=2?AAH. There it is. It's even neat, this time.][quality=1?AAH. There it is. That's the exam.][quality=0?AAH. It's falling over and it STILL got me.]
+      ~ *
+        student: That's not it. My whole face went in, that time.
+  else
+    want student: Can I have what I had before that exam? I want to do it properly.
+      sketch exam
+      hint That was the night they had to stay awake.
+      hint They were on chapter two with nine hours to go.
+      hint [student_usual?"It was coffee," they say. "It's fine. I've only told everybody.":"Coffee or tea. Or a mikan or a plum onigiri. I was up all night."]
+      beside bag {student_bag}
+        student: A bag. After everything we've been through.
+      + coffee_cup
+        student: [quality=2?Still nasty. Good.][quality=1?There it is. Chapter two.][quality=0?It was nastier than that. You've gone soft on me. I like it.]
+      ~ *
+        student: That's not it.[student_usual? It was hot, and it was HORRIBLE.]
+      + tea_cup mikan onigiri_plum {!student_usual}
+        student: [quality=2?Perfect. I could sit it again.][quality=1?There it is. Chapter two.][quality=0?I made that face in the exam too.]
+if beside:bag
+  student: You didn't ask about the bag. You KNEW. I'm a REGULAR.
+< student
+== m_ward
+> nurse seat
+nurse: Fourteen hours. I've walked to Osaka and back, and I never left the building. I'll do the counter tomorrow.
+want nurse: Something soft, please. I don't want to be in charge of chewing.
+  hint The softest things here have been soaking all day, or they wobble.
+  hint The oden pot, or the cold case.
+  hint Daikon or a mochi purse from the pot, or a pudding.
+  + oden_daikon
+    set nurse_soft=daikon
+    nurse: [quality=2?Mm. That did all the work for me.][quality=1?Oh, that just gives up. Lovely.][quality=0?It's fallen in half. That's half the chewing done.]
+  + oden_mochi
+    set nurse_soft=mochi
+    nurse: [quality=2?It's got a little surprise in it. Nobody's hurt. That's a first.][quality=1?It's got a little surprise in it. I've had worse ones tonight.][quality=0?The surprise has got out. It happens on our ward, too.]
+  + pudding
+    set nurse_soft=pudding
+    nurse: Look at it tremble. "There, there," I said.
+  ~ *
+    nurse: That looks like a decision. I've made enough of those.
+ask _: Her coins are in a small pile on the window ledge.
+  - "It's paid for."
+    yen back
+    set paid_nurse
+    nurse: By who? ...No. I'd only have to write it down. Tell them thank you.
+  - Put them in the till
+    nurse: It's exact. I counted it in the lift.
+nurse: There's a Mr. Tani on the third floor who won't eat. I'm going to describe this to him until he...
+set asleep=nurse
+# She sleeps until two. A blanket is a present: nobody asks for it (game.ts, asleep).
+== m_ward_up
+if asleep=nurse
+  set !asleep, stirs=nurse
+  nurse: ...does. [nurse_blanket?Who tucked me in? That's my job.:Was that two o'clock? Good. I start at two.]
+  < nurse
+  set !stirs
+== m_tani
+> nurse
+if paid_nurse
+  nurse: A porter had no change for the drinks machine. I said it was paid for. You should've seen him.
+nurse: I told Mr. Tani about your [nurse_soft=daikon?daikon][nurse_soft=mochi?mochi purse][nurse_soft=pudding?pudding][!nurse_soft?cooking], for twenty minutes. He's eating. He says a fox lady visits him on Thursdays.
+want nurse: He'd like one of those drinks with a marble in it. He says he'll know if it's the wrong one.
+  scroll Mr. Tani would like one of those drinks with a marble in it. He says he'll know if it's the wrong one.
+  hint It's kept cold, and the bottle rattles when it's empty.
+  hint Look in the drinks fridge.
+  hint A bottle of ramune.
+  + ramune
+    set tani
+    nurse: He's going to be unbearable.
+  ~ *
+    nurse: There's no marble in that. He'd know.
+< nurse
+== m_soft
+> nurse
+nurse: I came off shift and walked straight past my own house.
+if nurse_soft=pudding
+  want nurse: I'd like what I described to Mr. Tani. I did it too well.
+    sketch ward
+    scroll I'd like what I described to Mr. Tani. I did it too well.
+    hint That was after fourteen hours, and the chewing was up to you.
+    hint It was soft. The pot has two like that, and the cold case has one.
+    hint "The custard pudding. I was very moving about it."
+    + pudding
+      nurse: There it is. I'd said it trembles. He made me say it twice.
+    ~ *
+      nurse: No. It trembled, the one I told him about.
+else
+  if nurse_soft=mochi
+    want nurse: I'd like what I described to Mr. Tani. I did it too well.
+      sketch ward
+      scroll I'd like what I described to Mr. Tani. I did it too well.
+      hint That was after fourteen hours, and the chewing was up to you.
+      hint It was soft. The pot has two like that, and the cold case has one.
+      hint "The mochi purse. I did the voices and everything."
+      + oden_mochi
+        nurse: [quality=2?There it is. Still shut. He guessed what was in it.][quality=1?There it is. He guessed what was in it.][quality=0?It's come open. That's the end of the story, that is.]
+      ~ *
+        nurse: No. The one I told him about had something shut up inside it.
+  else
+    want nurse: I'd like what I described to Mr. Tani. I did it too well.
+      sketch ward
+      scroll I'd like what I described to Mr. Tani. I did it too well.
+      hint That was after fourteen hours, and the chewing was up to you.
+      hint It was soft. The pot has two like that, and the cold case has one.
+      hint "The daikon. I talked about that daikon until he cried."
+      + oden_mochi {!nurse_soft}
+        nurse: [quality=2?There it is. He made me say it twice.][quality=1?There it is. I did the voices and everything.][quality=0?It's come open. That's the end of the story, that is.]
+      + pudding {!nurse_soft}
+        nurse: There it is. I'd said it trembles. He made me say it twice.
+      + oden_daikon
+        nurse: [quality=2?There it is. I left out how good it smells. I'd have cried.][quality=1?There it is. It just gives up, I told him. So can you.][quality=0?It's in two halves. I'll leave that out when I tell him.]
+      ~ *
+        nurse: No. The one I told him about was hot, and soft all the way through.
+want nurse: And something for Mr. Tani to put out for his Thursday visitor. He goes pink if I ask what she likes.
+  scroll Something for Mr. Tani to put out for his Thursday visitor. He goes pink if I ask what she likes.
+  hint You were told who visits him, the night you sent up the marble.
+  hint She has it here with company in the mirror. Perfect manners.
+  hint The fox lady. Fried tofu, a cup of tea, or dango from the cold case.
+  + tea_cup
+    nurse: [quality=2?Full to the brim. I'll walk like a bride.][quality=1?Tea. Of course it's tea. I'll take the stairs slowly.][quality=0?There's room in it for the stairs. That's thoughtful.]
+  + dango
+    nurse: Three on a stick. He'll give her two, and tell me about it for a week.
+  + oden_mochi
+    nurse: [quality=2?Fried tofu! It looks like a present. He'll say he thought of it.][quality=1?Fried tofu! He'll say he thought of it himself.][quality=0?Fried tofu! I'll hold it shut. He'll say he thought of it himself.]
+  ~ *
+    nurse: That's what he'd like. He says she's particular.
+< nurse
+== m_fog
+> office
+office: They've gone again. All ten. I dropped my ticket, and I had to ask a boy to pick it up.
+want office: What you gave me in the fog, please. For my fingers.
+  sketch fog
+  hint It was hot, and he held it in both hands to cross the road.
+  hint You got it from behind the counter, or out of the hot case.
+  hint "[office_hands=cup?A cup of tea, or coffee:A steamed bun]," he says. "You're busy. I quite see."
+  + coffee_cup tea_cup {!office_hands=bun}
+    office: [quality=2?There they are. Ten. All reporting for work.][quality=1?There they are. That's nine. ...Ten.][quality=0?It's a different amount from last time. Ten fingers, though.]
+  + nikuman {!office_hands=cup}
+    office: There they are. It's the sort of heat you can hold on to.
+  ~ coffee_cup tea_cup
+    office: That's kind. It's nice and warm. In the fog it was something I could bite, though.
+  ~ nikuman
+    office: That's kind. It's nice and warm. In the fog I blew on it first, though, and drank it.
+  ~ *
+    office: Thank you. That isn't what they remember, though. The fingers, I mean.
+< office
+== m_boots
+> granny
+granny: Rain in my boots. The toes have gone off again, all nine of them.
+if seeds_to=granny
+  granny: Your seeds are up. In December. I haven't told them.
+want granny: The same as I had for them in the snow. They've been asking.
+  sketch feet
+  scroll The same as I had for my toes in the snow. They've been asking.
+  hint That night she'd lost touch with them altogether.
+  hint It's folded on the shelf with the candles and soap.
+  hint "The [granny_feet=blanket?blanket:towel], dear," she says. "They're only feet. They forgive you."
+  + towel {!granny_feet=blanket}
+    granny: Seven, eight, nine. Look, they know you.
+  + blanket {!granny_feet=towel}
+    granny: There. Tartan. They think they're in Scotland.
+  ~ towel
+    granny: That's for drying, dear. Theirs went round them twice.
+  ~ blanket
+    granny: That's for wrapping, dear. Theirs gave them a good rub.
+  ~ *
+    granny: That's not theirs. Theirs was soft, and it came off a shelf.
+< granny
+== m_song
+> futakuchi
+futakuchi: We've made up a song. She does the low part.
+_: From behind her head: "BOM. BOM. BOM."
+want futakuchi: The box with no arguing in it, please. And we've sung ourselves hot.
+  hint In the snow they told you what stops the two of them arguing.
+  hint It has compartments. In the snow it had to be hot. They weren't singing.
+  hint A cold bento, just as it is. She always takes a second pair of chopsticks.
+  beside chopsticks 2
+    futakuchi: ...Oh.
+    _: "BOM," says the hair, for once not very loud.
+  + bento
+    futakuchi: Cold rice. Bliss. After you. No, after YOU.
+  + bento_hot
+    futakuchi: [quality=2?Steam in every corner. She'll blow on it. She has the breath, tonight.][quality=1?It's steaming. She'll blow on it. She has the breath, tonight.][quality=0?It's only hot on her side. She says that's fair. It isn't.]
+  ~ *
+    futakuchi: There's no wall down the middle of that. We'd be at it all night.
+if beside:chopsticks
+  lay chopsticks
+  futakuchi: And two pairs of chopsticks[futa_sticks?, as in the snow]. It saves asking.
+< futakuchi

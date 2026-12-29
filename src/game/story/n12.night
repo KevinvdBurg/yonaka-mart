@@ -1,0 +1,188 @@
+== n12 The Notice
+weather wind
+mood dusk
+use desk: Read the scroll on the desk | Tonight's page is on the desk, under the window.
+_: The clerk's pages stop here.
+go shop: The shop is downstairs.
+sfx beep
+show fax_paper
+look fax
+use fax: Read the fax | Something has come out of the fax machine, on the shelf behind the counter.
+_: "BRANCH 0. We can find no record of your purpose. This branch will close at the end of the week. Thank you for being there."
+saw notice: Head office will close the shop at the end of the week.
+ask _: The paper's still warm.
+  - Tell the coworker
+    set first=crane
+    > crane
+    crane: ...Then we should open on time.
+    < crane
+  - Tell the umbrella
+    set first=kasa
+    >> kasa stand
+    look kasa
+    sfx hop
+    >> kasa far
+    _: It goes and stands in front of the door. Nobody's closing anything.
+  - Don't tell anyone yet
+    set first=nobody
+    _: You put it under the till.
+hide fax_paper
+prep
+< kasa fade
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+>> crane bench
+> inspector
+inspector: I'm not here. I've resigned. That is, I've filled in the form for it, and I've got it on me.
+if insp=still
+  inspector: I wrote it down properly. "Whoever's still up." They said that wasn't a category of customer.
+if insp=you
+  inspector: I made a box for question forty-one. They sent it back, and asked me to use the existing boxes.
+if insp=new
+  inspector: You said you were new. I looked up my own file. I've been new for nineteen years.
+want inspector: I came on the last bus. I haven't had supper, and...
+  sketch form
+  hint Your inspector broke off like this on the first visit too.
+  hint The counter has hot things, and a rice ball would do.
+  hint Oden, a steamed bun or an onigiri. Tea counts too.
+  + oden_* nikuman bento_hot onigiri_* tea_cup coffee_cup
+    set insp_twice
+    inspector: [quality=2?I'd like that put in my file. I've still got the file, too.][quality=1?I'll sit down for this one.][quality=0?It isn't regulation. Nor am I, any more.]
+    if insp_wait
+      inspector: I left the waiting off the form. You stayed.
+  ~ *
+    inspector: You don't have to. It's only that I'm hungry.
+ask _: She looks at the till.
+  - "Do you need a receipt?"
+    set receipt
+    inspector: I've nobody to send it to. ...Yes, please.
+  - Leave the button alone
+    inspector: No receipt. It's like going out without shoes.
+inspector: There's a clause. A shop can be handed over to someone local. It needs the last clerk's seal, or a signature.
+saw clause: The shop can go to somebody local. The papers need Haru's signature.
+< inspector seat
+call m_soft
+orders 0
+phase two
+fx two
+mood two
+orders 1
+>> tanuki stand2
+>> kitsune counter2
+show stock_ajar
+>> zashiki stockroom
+> crane counter
+crane: I'm sorry. I dusted the stockroom, and I moved the third box. These were in it.
+give teacup_chipped
+give cloth_black
+give name_plate
+_: A chipped cup, a piece of black cloth, and a name plate. "On duty", and then scraped wood.
+zashiki: The THIRD box.[line9=counts? Write that down, too.]
+call n12_hold
+call n12_hold
+if beto=after|beto=turn
+  _: Pata. Pata.
+  beto: [beto=turn?No need to turn round. :]I followed them to the bridge that night. One pair of feet, and next to them somebody I couldn't hear. I can hear everyone.
+call n12_hold
+inspector: I've a form for this. It has a box. "Reason."
+call n12_why
+if !why_said
+  set why_said=child
+  zashiki: It's to MATCH. Nobody remembers the one on the stool. So now there are two.
+  saw why: Haru cut the name out to match whoever's on the stool. The child in the stockroom told me.
+kitsune: I shall keep the cup. The cloth is his. And now upstairs, all of you. We have a letter to answer.
+take teacup_chipped
+take cloth_black
+hide told_cup
+hide told_cloth
+< tanuki
+< kitsune
+< zashiki fade
+hide stock_ajar
+>> crane bench
+look backsoon
+use backsoon: Hang the sign | The regulars are arguing upstairs. Hang the sign, and find out why.
+phase break
+mood tender
+> crane
+crane: They want to do something about the letter. They'd like to be told what.
+ask crane: Who should be in charge?
+  - The tanuki
+    set plan=tanuki
+    crane: He'll sell tickets.
+    me: Probably.
+  - The fox lady
+    set plan=kitsune
+    crane: She started an hour ago.
+  - The office worker
+    set plan=office
+    crane: He's used to meetings. He's sitting next to the lantern. I don't think he's noticed.
+saw plan: The regulars are going to argue for the shop. So far they're arguing about chairs.
+< crane
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+show parade
+_: There's a gap in the parade this morning, one person wide. They all walk round it.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - The tanuki sold a cloth to match somebody who wasn't there
+    set line12=cloth
+    saw mine_12: The tanuki sold a cloth to match somebody who wasn't there.
+  - The inspector carries her resignation about, filled in
+    set line12=resign
+    saw mine_12: The inspector carries her resignation about, filled in.
+  - Nobody moves the third box
+    set line12=box
+    saw mine_12: Nobody moves the third box.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+# What was in the box. Held up in any order, each brings out one piece from whoever it belongs to. Called three times.
+== n12_hold
+want zashiki: [!held_up?Well, they're out now. Hold them up. One at a time.][held_up=1?Next.][held_up=2?And the other one.]
+  scroll [!held_up?Three things came out of the box. Hold them up. One at a time.][held_up=1?Two things from the box are left. Hold up another one.][held_up=2?One thing from the box is left. Hold it up.]
+  hint Three things came out of a box, and somebody here knows each of them.
+  hint You've got them on you. Take one out, and show the child.
+  hint The black cloth, the chipped cup, or the scraped name plate.
+  = cloth_black {!cloth_seen}
+    set cloth_seen, held_up+=1
+    look tanuki
+    take cloth_black
+    show tell_cloth
+    tanuki: That's the end of the roll. Haru had the rest. It's the kind nobody sees you in.
+    tanuki: "I need to match," they said. Match WHO? There wasn't anybody there. I looked.
+    hide tell_cloth
+    show told_cloth
+    saw last_one: The tanuki sold Haru a black cloth. "I need to match."
+  = teacup_chipped {!cup_seen}
+    set cup_seen, held_up+=1
+    look kitsune
+    take teacup_chipped
+    show tell_cup
+    kitsune: On the last night, Haru poured two teas. I assumed that one was mine.
+    kitsune: It was for the stool at the end. There was nobody on it. Haru talked to them for an hour.
+    hide tell_cup
+    show told_cup
+    saw last_tea: Haru's last night. Two teas, one of them for the empty stool at the end.
+  = name_plate {!plate_seen}
+    set plate_seen, held_up+=1
+    look zashiki
+    zashiki: I watched. They cut it out of the scroll, and out of the register. Then they scraped that.
+    zashiki: After that nobody could remember the face, either. Go on, ask around. You'll get a beard.
+  ~ cloth_black teacup_chipped name_plate
+    _: They've seen that one.
+  ~ *
+    zashiki: That wasn't in my box.
+# Asked once. After a wrong answer the child tells it.
+== n12_why
+ask inspector: Why did Haru cut the name out?
+  - "To get away from head office."
+    zashiki: From people who can't find their own shop?
+  - "So that nobody would miss them."
+    zashiki: Then it didn't work. We've been missing somebody for a year. We didn't know who.
+  - "To match whoever's on the stool."
+    set why_said=me
+    _: The inspector writes it down. The box is too small. She goes on into the margin.
+    kitsune: Haru made us promise not to say that. I notice that none of us did.
+    saw why: Haru cut the name out to match whoever's on the stool.

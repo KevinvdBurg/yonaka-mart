@@ -1,0 +1,178 @@
+== n4 Snow Silence
+weather snow
+mood dusk
+_: Snow. You can't hear a thing.
+look window
+use window: Look out | The window is over the desk.
+_: There are frost flowers all over the glass.
+clerk faceless: The gentleman with no face isn't being rude. He can't ask, so he waves. Look where he's waving.
+use desk: Read the scroll on the desk | Tonight's page is on the desk, under the window.
+if line3
+  _: In crayon, under yours: "[line3=postbox?Do they say it back?][line3=bottle?That's where the marble is.][line3=boo?I never say sorry.]"
+go shop: The shop is downstairs.
+prep
+do sweep_snow
+_: By the time you've leant the broom on the wall, it has started again.
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+> student
+student: I passed. I PASSED. Chapter two was the whole exam.
+if student_usual
+  student: [student_usual=coffee?It was the coffee. I could hear my own hair.][student_usual=tea?It was your tea. My gran wants to know what you do to it.][student_usual=sour?It was the sour thing. I pulled that face for nine hours.] [prep:kettle?Is this tea anybody's? It's mine now.]
+want student: I want the silliest thing you sell. It has to wobble.
+  hint Two things here shake when you touch them.
+  hint One is in the cold case, and one is in the oden pot.
+  hint A custard pudding, or konnyaku.
+  + pudding
+    student: To chapter two.
+  + oden_konnyaku
+    student: [quality=2?It's going all the way to the edges. That's horrible. That's perfect.][quality=1?Oh, that's horrible. That's perfect.][quality=0?It's lost an end and it's STILL going. That's perfect.]
+  ~ *
+    student: It has to WOBBLE.
+student: There's a photo of this shop in the library and it's really old and it's got more rooms than you have
+give photo
+student: I made two copies, and kept the good one.
+saw photo_rooms: An old photograph. The shop has too many rooms in it.
+< student
+call m_ward
+> granny
+granny: Snow in my boots, dear. I've lost touch with my toes.
+want granny: Something for the feet, before I leave one behind.
+  hint Snow gets in and stays. Dry them, or wrap them up.
+  hint Look on the shelf with the candles and soap.
+  hint A towel or a blanket.
+  + towel
+    set granny_feet=towel
+    granny: There they are. Seven, eight, nine... I never had ten.
+  + blanket
+    set granny_feet=blanket
+    granny: Tartan! I shall be Scottish up to the knee.
+  ~ seeds
+    take seeds
+    set seeds_to=granny
+    granny: Seeds? At my age? I'll have to stay alive till spring, then. What a nuisance.
+  ~ gloves
+    granny: Wrong end.
+  ~ hat_knit
+    granny: One hat, two feet. They'd fight.
+  ~ *
+    granny: I can't stand in that.
+< granny
+orders 0
+call m_ward_up
+phase two
+fx two
+mood two
+_: The door chime swings, and makes no sound.
+> noppera
+_: A good suit, a good hat, and no face at all. He's waving.
+want noppera: (He isn't waving at you. He's waving at something behind you.)
+  hint Look behind you, at the back counter. Something there is steaming.
+  hint It's a drink. The kettle and the coffee machine are both back there.
+  hint A cup of coffee or tea.
+  + coffee_cup tea_cup
+    _: [quality=2?A long, happy breath in, and the hat goes up a little at the front.][quality=1?There's a long, happy breath in. You don't know what with.][quality=0?He holds the cup to the light, and his shoulders shake. He's laughing.]
+  ~ nikuman
+    _: That's from behind you, too. He's very nice about it. He goes on waving.
+  ~ *
+    _: He goes on waving, a little slower, for your sake.
+ask _: He has what he came for. He's still waving. This time it's at you.
+  - Wave back
+    set gesture=circle
+    _: His hat tips right back.
+  - Bow
+    set gesture=bow
+    _: He waves at the bow.
+  - Wave with both hands
+    set gesture=coin
+    _: There's a pause. You may have said something enormous.
+saw gesture: The faceless gentleman waves instead of talking.
+< noppera
+> hitotsume
+hitotsume: Tofu delivery. It's my cousin's round, really. I'm whispering, because of the snow.
+want hitotsume: Have you got something cold? It's warm in here, and my tofu's getting ideas.
+  hint His tofu has to stay cold all the way home. A drink won't do that.
+  hint The drinks fridge has something frozen.
+  hint A bag of ice.
+  + ice
+    hitotsume: It's gone to sleep. Shh.
+  ~ *
+    hitotsume: Colder. It's looking at me.
+< hitotsume
+> futakuchi
+saw futakuchi: She ordered one. Her hair ordered five.
+_: She has a rice ball in her hand. Her hair has another.
+futakuchi: One dinner, please.
+ask _: From behind her head, much louder: "FIVE."
+  - "One it is."
+    set futa=one
+    _: "FIVE," says the hair, in your ear.
+  - "Six?"
+    set futa=six
+    futakuchi: ...She likes you.
+want futakuchi: It's a cold night, so a hot one. In a box, with compartments, so there's no arguing.
+  hint Your boxed dinners are in the cold case, but they need heating.
+  hint Take a bento to the microwave behind the counter.
+  hint A warm bento.
+  + bento_hot
+    _: [quality=2?It steams from every corner. The back mouth has already started.][quality=1?The front mouth gives thanks. The back mouth has already started.][quality=0?It's hot at one end. The back mouth has already taken that end.]
+  ~ bento
+    futakuchi: Ours. Stone cold, though.
+  ~ *
+    futakuchi: Without compartments, there'd be arguing.
+ask _: The chopsticks are in a jar by the till.
+  - "One pair, or two?"
+    set futa_sticks
+    futakuchi: One, thank y...
+    _: "TWO," says the hair.
+    lay chopsticks
+    lay chopsticks
+  - Give her a pair
+    lay chopsticks
+    lay chopsticks
+    _: The hair helps itself to another.
+< futakuchi
+look backsoon
+_: Two people have just gone past the door. You didn't hear either of them.
+use backsoon: Hang the sign | Somebody has walked past the shop. Hang the sign, and go and see.
+phase break
+mood outside
+_: They went toward the bridge, side by side.
+show tracks
+go bridge: The prints go to the bridge, at the left-hand end of the street.
+look tracks
+_: Both lines of prints go halfway over, and stop.
+use water: Stand where they stop | The prints stop in the middle of the bridge.
+_: Nobody turned round. Nobody went on.
+saw halfway: Two lines of prints, side by side, as far as the middle of the bridge.
+if has:seeds
+  look statue5
+  ask _: The six statues have snow on their heads. You've still got the packet of seeds.
+    - Push them into the snow at the littlest one's feet
+      take seeds
+      set seeds_to=statues
+      _: He looks just the same. He's stone.
+    - Keep them
+go shop: The shop is back the way you came.
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+_: The fridge starts up again. Then a crow.
+if photo_rooms
+  _: You compare the photograph. It has four rooms that you haven't.
+show parade
+_: Two foxes are carrying the shrine. They're taking very small steps, in case of ice.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - With the faceless gentleman, watch the hat
+    set line4=hat
+    saw mine_4: With the faceless gentleman, watch the hat.
+  - The long-haired lady's hair does its own ordering
+    set line4=five
+    saw mine_4: The long-haired lady's hair does its own ordering.
+  - The old woman has lost touch with her toes
+    set line4=toes
+    saw mine_4: The old woman has lost touch with her toes.
+use desk: Paint tonight's page | Tonight's page is empty.
+end

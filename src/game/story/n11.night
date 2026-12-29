@@ -1,0 +1,129 @@
+== n11 Your Turn
+weather clear
+mood dusk
+_: You've slept through the alarm. There's whispering downstairs.
+clerk turn: I never learned how to be a customer. Somebody should have made me sit down.
+use desk: Read the scroll on the desk | Tonight's page is on the desk, under the window.
+go shop: They're whispering in the shop.
+phase evening
+mood evening
+>> crane party1
+>> tanuki party3
+>> kasa stand
+look tanuki
+_: The tanuki has your ladle. He's waving you over with it.
+tanuki: WELCOME! Irasshaimase! No, no, hands off that ladle. Tonight you're a CUSTOMER.
+>> tanuki stool
+crane: You've never sat down for more than a minute. The window seat's yours.
+if line4
+  tanuki: We've got your scroll. It's all done the way you wrote it.
+if line4=hat
+  tanuki: "Watch the hat." So I've put one on the oden. I'm watching it.
+if line4=five
+  tanuki: "Her hair does its own ordering." It has. That's six of everything.
+if line4=toes
+  tanuki: "Has lost touch with her toes." We've looked everywhere. Under the fridge, too.
+if line2=plant
+  >> student seat
+  crane: I've watered the student. You'd written "plant".
+if line2=knot
+  crane: I tied the aprons so that they come undone. I thought that was how you liked them.
+if line2=cups
+  crane: It says two cups, and that she tells you twice. So she's had four.
+look seat
+use seat: Sit down | They want you to be the customer. The window seat is yours.
+if !line2=plant
+  < crane seat
+>> futakuchi party2
+futakuchi: One tea for the clerk![line6=mother? And a sour rice ball. We read that one together.]
+_: From behind her head: "FIVE TEAS FOR THE CLERK!"
+futakuchi: The kettle wouldn't stretch. One of them's soup.
+if paid_futa
+  futakuchi: We paid for a boy's rice ball yesterday. He had one coin too few. She paid for it again.
+show five_teas
+ask tanuki: And what will it be? Don't say what you'd LIKE. Say what's on the menu.
+  - "Oden. The egg."
+    set mydish=egg
+    tanuki: One egg! ...It's fine. It bounced.
+  - "Whatever's easiest."
+    set mydish=easy
+    crane: That's what you always say.
+  - "I should really check the till..."
+    set mydish=till
+    tanuki: The till's got the night off. We took a vote.
+show dish
+fx two
+phase two
+mood tender
+>> kitsune party6
+kitsune: We drew up a list of what you might need. I have crossed most of it out.
+>> noppera party5
+if gesture
+  _: The faceless gentleman waves. Everybody waits politely for him to finish.
+ask kitsune: So. What is it?
+  - "I'd have liked to be asked."
+    set need=asked
+    kitsune: Well. That was much simpler than the list.
+  - "Someone to say good night to."
+    set need=night
+    _: They all say it, at different speeds.
+  - "I don't know."
+    set need=unknown
+    crane: That's all right. We've got until four.
+saw need: They ran the shop, and I sat in the window seat.
+if tanuki=accept
+  tanuki: I'm paying, by the way. Real coins. I've BEEN paying. Ask the lantern.
+else
+  tanuki: On the house! I've always wanted to say that. It isn't my house.
+kitsune: There is something we have not told you. Haru asked us not to. "Let them settle in first."
+ask kitsune: Would you like to hear it now?
+  - "Yes."
+    kitsune: Haru did not leave us. Haru went to fetch someone.
+  - "When you're ready."
+    set patient
+    kitsune: ...Haru said you would say that.
+    kitsune: Haru went to fetch someone. That is all I promised not to say.
+saw fetch: The fox lady says Haru went to fetch someone.
+phase break
+mood tender
+ask crane: We'll wash up now. Most of it's clean.
+  - Help
+    crane: You can dry.
+    show drying
+    hide drying
+    wait 1
+  - Stay in your seat, and let them
+    set let_them
+    _: You last nearly six minutes.
+hide dish
+hide five_teas
+< all
+look till
+use till: Open the till | They've been at the till all night. You'd better look.
+if line7=money
+  _: The umbrella is standing guard in front of it. You did write that about the tanuki.
+if line7=hm|line7=garlic
+  _: The tanuki's cap is on top. Inside it he's written, "I have READ what you put about me and her."
+if line7=tofu
+  _: There's fried tofu on the shopping list. It's on there six times.
+if line7=echo
+  _: Everything's been rung up twice. It says why on the slip. "Yamabiko. Yamabiko."
+_: Three acorns, a button, a real five hundred yen coin, and a note: "sorry about the spoons".
+yen 500
+phase dawn
+mood dawn
+show parade
+_: The cat's telling the frog something. The frog's heard it. Your lot must be further back, with wet sleeves.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - One of the five teas was soup
+    set line11=soup
+    saw mine_11: One of the five teas was soup.
+  - The fox lady made a list, and crossed most of it out
+    set line11=list
+    saw mine_11: The fox lady made a list, and crossed most of it out.
+  - The coworker says most of it's clean. The spoons aren't
+    set line11=spoons
+    saw mine_11: The coworker says most of it's clean. The spoons aren't.
+use desk: Paint tonight's page | Tonight's page is empty.
+end

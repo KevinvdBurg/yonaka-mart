@@ -1,0 +1,40 @@
+<!doctype html><link rel="icon" href="data:,"><script type=module>
+import * as T from 'three/webgpu'
+import {loadActor} from '/src/game/cast'
+import {createLook} from '/src/game/look'
+const r=new T.WebGPURenderer({forceWebGL:location.search.includes('webgl')})
+await r.init()
+r.setSize(960,480)
+document.body.append(r.domElement)
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(33,2,.03,100)
+scene.background=new T.Color(0x456372)
+const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshBasicMaterial({color:0xaf8763}))
+floor.rotation.x=-Math.PI/2
+scene.add(floor)
+const look=await createLook(r,scene,camera)
+let actors=[],t=0
+window.draw=async ({ids,angle=0,walk=false,phase,place,fx,dt=0,still=false,reveal=false,bleed})=>{
+ if(ids){
+ actors.forEach(a=>a.dispose())
+ actors=await Promise.all(ids.map(loadActor))
+ actors.forEach((a,i)=>{scene.add(a.object);a.object.position.x=(i-(ids.length-1)/2)*1.46})
+ }
+ camera.position.set((angle?6:5.95)*Math.sin(angle),1.33,(angle?6:5.95)*Math.cos(angle));camera.lookAt(0,.96,0)
+ if(phase)look.grade(place,phase,'rain',0)
+ if(fx)look.fx(fx,still)
+ t+=dt
+ actors.forEach((a,i)=>{
+ a.object.userData.reveal=reveal
+ if(bleed==="in")a.appear(1)
+ if(bleed==="out")a.vanish(1)
+ a.talk(walk)
+ if(walk){a.goTo(a.object.position.clone().add(new T.Vector3(0,0,.8)));a.mood(i%2?'puzzled':'glad')}
+ a.update(dt,t,camera.position)
+ })
+ look.update(dt,t);look.render()
+ if(!r.backend.isWebGPUBackend){await new Promise(requestAnimationFrame);look.render()}
+ return r.domElement.toDataURL()
+}
+window.memory=()=>[r.info.memory.textures,r.info.memory.geometries]
+window.backend=r.backend.isWebGPUBackend?'webgpu':'webgl'
+</script>

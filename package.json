@@ -1,0 +1,34 @@
+{
+  "name": "yonaka-mart",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A cozy browser game about the night shift in a Japanese corner shop",
+  "license": "MIT",
+  "author": "Kevin van der Burg",
+  "repository": "github:KevinvdBurg/yonaka-mart",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && npm run pack:check && vite build",
+    "typecheck": "tsc --noEmit",
+    "pack": "node tools/pack/ease.mjs && node tools/pack/cuts.mjs && node tools/pack/small.mjs && node tools/pack/sizes.mjs && node tools/pack/fonts.mjs",
+    "pack:check": "node tools/pack/ease.mjs --check && node tools/pack/cuts.mjs --check && node tools/pack/small.mjs --check && node tools/pack/sizes.mjs --check && node tools/pack/fonts.mjs --check",
+    "preview": "vite preview",
+    "test": "node tools/game/rules.mjs && node tools/game/play-story.mjs && node tools/game/hints-check.mjs",
+    "download": "node tools/download/build.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "playwright": "1.66.1",
+    "subset-font": "2.10.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

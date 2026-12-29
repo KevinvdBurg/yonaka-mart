@@ -1,0 +1,15 @@
+YONAKA MART
+
+1. Unzip the whole download.
+2. Double-click "Yonaka Mart.html".
+
+It opens in your browser. Use Chrome or Edge: if another browser
+opens, drag the file onto a Chrome or Edge window instead.
+Nothing is installed and no internet is needed.
+
+Walk with W A S D, look with the mouse, use things with E or a click.
+Tab opens your journal. Esc pauses.
+
+Your progress is kept in the browser you play in.
+
+https://github.com/KevinvdBurg/yonaka-mart

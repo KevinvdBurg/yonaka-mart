@@ -1,0 +1,179 @@
+== n5 The Inspector
+weather drizzle
+mood dusk
+clerk inspector: One day head office will come and count us. Give them something to eat.
+show fax_paper
+sfx beep
+go shop: Something down in the shop is beeping.
+look fax
+use fax: Read the fax | Something has come out of the fax machine.
+_: "BRANCH 0. An inspector will attend tonight to establish whether you are there. Please be there."
+hide fax_paper
+saw review: Head office is sending somebody to find out whether the shop exists.
+use desk: Read tonight's page | The scroll is lying open next to the fax machine.
+if line4
+  _: In crayon, under yours: "[line4=hat?I swapped it once.][line4=five?Give her three.][line4=toes?Nine of them.]"
+use lamps: Light the lamps | The cord for the lamps hangs behind the counter.
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+call m_fog
+orders 1
+> inspector
+inspector: Kuroda, head office. I have forty-one questions.
+ask inspector: Question one. Is this a shop?
+  - "Yes."
+    inspector: Brief. Good.
+  - "It's more of a light somebody left on."
+    set insp_soft
+    inspector: ...I'll put "yes".
+  - "What do the other forty say?"
+    inspector: Most of them say "see question one".
+want inspector: I don't need anything, thank you. I haven't eaten, but... It isn't on the form.
+  hint Head office sent her out late, without any supper.
+  hint Anything hot from the counter would do, or a rice ball.
+  hint Oden, a steamed bun or an onigiri. Tea counts too.
+  + oden_* bento_hot onigiri_* nikuman
+    set insp_fed
+    inspector: [quality=2?That was... Question twelve, quality. I see. I see.][quality=1?Adequate. More than adequate. Don't tell anyone I said so.][quality=0?It isn't regulation. I've had regulation every night this week.]
+  + coffee_cup tea_cup
+    inspector: [quality=2?...Thank you. I'd no idea it could be like that.][quality=1?...Thank you. That's the first warm thing today.][quality=0?There's a rule about how full. ...I've forgotten it.]
+  ~ bento
+    inspector: That's... Is it cold? I had a cold one yesterday. And on Tuesday.
+  ~ *
+    inspector: I can't accept merchandise.
+ask _: There's a green button on the till, for receipts.
+  - "Do you need a receipt?"
+    set receipt
+    inspector: That's what I say. To people. ...Yes. I'd love one.
+    call n5_whole
+  - Leave the button alone
+    inspector: You haven't offered me a receipt. I'll put "busy".
+    call n5_whole
+inspector: I'll sit by the window until two. At two your electricity use becomes, and I quote the graph, "impossible".
+< inspector seat
+phase two
+fx two
+mood two
+>> inspector stand2
+_: It's gone two. The inspector has got up to see where the electricity goes.
+> tanuki
+tanuki: Good EVENING, good... oh. Who's the suit?
+look inspector
+ask _: The inspector is looking straight at him.
+  - "He's a statue. For luck."
+    set hide_tanuki=statue
+    _: He holds his breath. It lasts about four seconds.
+  - "He's the mascot."
+    set hide_tanuki=mascot
+    tanuki: Mascot! Yes! Have a leaflet, madam.
+    _: It's a leaf.
+  - "He works here."
+    set hide_tanuki=staff
+    tanuki: I do! And could I interest madam in this bin?
+> futakuchi counter2
+ask inspector: That lady's hair is eating a rice ball.
+  - "It's a very modern perm."
+    inspector: ...I see. I've been told I should get out more.
+  - "She's hungry."
+    inspector: ...I suppose that's an answer.
+< futakuchi
+> noppera counter2
+look noppera
+inspector: That gentleman has no...
+ask _: He's waving at her.
+  - "He's left it at home."
+    set hide_noppera=mask
+    inspector: ...Does he do that often?
+  - Wave to him, as usual
+    set hide_noppera=greet
+    inspector: Do I... Ought I to wave?
+    me: He'd like that.
+    set insp_circle
+< noppera
+< tanuki
+inspector: Question forty-one. "In the inspector's opinion, who is this shop for?"
+ask inspector: I've never known what to put there.
+  - "Whoever's still up."
+    set insp=still
+    inspector: ...Whoever's still up.
+    _: She writes it down in ink.
+  - "You, for the last three hours."
+    set insp=you
+    inspector: That isn't... There's no box for that.
+  - "I don't know yet. I'm new."
+    set insp=new
+    inspector: So was I. Nobody told me when it stopped.
+inspector: I have to file this. It'll say that you're here. I can't promise what they'll do about that.
+inspector: Good night. I'll be at the railway stop. I'm told there's a timetable.
+< inspector
+look umbrellas
+_: It's raining, and she hasn't got an umbrella.
+phase break
+mood outside
+use backsoon: Hang the sign | The inspector went out in the rain without an umbrella. Hang the sign and go after her.
+go stop: She said she'd be at the railway stop. It's at the right-hand end of the street.
+>> inspector bench
+ask inspector: Does a train ever come?
+  - "Not usually. I'll wait with you."
+    set insp_wait
+    inspector: I'll have to put that down as something.
+    call n5_umbrella
+  - "Where's your umbrella?"
+    inspector: I leave it everywhere. I always think somebody might... Never mind.
+    call n5_umbrella
+< inspector fade
+look board
+use board: Read the timetable | She said there was a timetable. It's on the board.
+_: No trains are listed. Somebody has pencilled in: "It comes if you're carrying something for someone."
+_: It's the clerk's handwriting.
+saw timetable: The clerk wrote on the timetable: "It comes if you're carrying something for someone."
+go shop: The shop is back the way you came.
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+sfx beep
+show fax_paper
+look fax
+_: Another fax. "BRANCH 0: CONFIRMED PRESENT. STATUS: UNDER REVIEW."
+saw status: A fax in the morning. "Confirmed present. Status: under review."
+show parade
+_: There's a tanuki in the parade, patting his stomach.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - The inspector hasn't eaten. It isn't on the form
+    set line5=form
+    saw mine_5: The inspector hasn't eaten. It isn't on the form.
+  - [hide_tanuki=mascot?The tanuki gives leaflets to anybody in a suit:The tanuki goes quiet in front of a suit]
+    set line5=suit
+    saw mine_5: [hide_tanuki=mascot?The tanuki gives leaflets to anybody in a suit.:The tanuki goes quiet in front of a suit.]
+  - The inspector came out in the rain without an umbrella
+    set line5=umbrella
+    saw mine_5: The inspector came out in the rain without an umbrella.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+# If you took one from the stand by the door on the way out.
+== n5_umbrella
+if has:umbrella_red|has:umbrella_blue|has:umbrella_clear
+  want inspector: (She's looking at the umbrella you've brought.)
+    hint She went out into the rain without one.
+    hint You carried it here for her. Hold it out.
+    hint Give her the umbrella.
+    + umbrella_red umbrella_blue umbrella_clear
+      inspector: ...You ran?
+      me: A bit.
+    ~ *
+      inspector: I've eaten, thank you.
+# Answered with the hands (hands/crackers.ts): these answers are never read out before the pick. pieces/crackers.ts knows them by their words.
+== n5_whole
+ask inspector: The form wants an enclosure. "One rice cracker, in one piece."
+  - One held together with seaweed
+    inspector: That's two pieces and some seaweed. I'll put "one, assisted".
+  - One with a bite in it
+    inspector: Somebody has inspected this one already.
+  - One in one piece
+    inspector: One. In one piece. I'd allowed an hour for this.
+  - One with a corner gone
+    inspector: The form has lost the same corner. They can go in together.
+  - Put them back
+    inspector: Then I'll write "available on request".

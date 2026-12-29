@@ -1,0 +1,211 @@
+== n6 Blackout
+weather storm
+mood dusk
+call n6_draught
+clerk footsteps: If you hear footsteps and nobody's there, that's Betobeto-san. Don't run. He isn't chasing you. All he wants is...
+use desk: Read the scroll on the desk | Tonight's page is on the desk, under the window.
+if line5
+  _: In crayon, under yours: "[line5=form?Make a longer form.][line5=suit?Buy a suit.][line5=umbrella?She never looked in the stockroom.]"
+go shop: The shop is downstairs.
+prep
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+> office
+office: They sent us all home. Thirty-two floors, in the dark. Nobody said a word until the ninth.
+want office: Have you got a light, for the flat? The kind you blow out.
+  hint He wants a little flame that stays lit on its own.
+  hint Look on the shelf with the towels and matches.
+  hint A candle.
+  + candle
+    office: There. Birthday light.
+  ~ matches
+    office: That's half of it.
+  ~ batteries
+    office: That's the kind you can't blow out.
+  ~ *
+    office: I'd only trip over it.
+< office
+orders 1
+sfx thunder
+fx blackout
+>> kasa stand
+look kasa
+_: The lights go. The fridge stops. Down by the door, one eye opens.
+want kasa: (One eye, very wide, down by the door.)
+  scroll The lights are out. Down by the door, one eye is wide open.
+  hint Think of the office worker. A small flame would help here too.
+  hint Look on the shelf with the towels and soap.
+  hint A candle, or the matches.
+  + candle
+    sfx match
+    show candle_out
+    fx candle
+    look till
+    _: You stand it by the till. The umbrella stays where it is. It's paper.
+  + matches
+    sfx match
+    show candle_out
+    fx candle
+    look till
+    _: There was the stub of a candle in the drawer. It'll do.
+  ~ *
+    _: It looks at that. It looks at the dark. It looks at you.
+phase two
+fx two
+mood two
+_: There's a step behind you. You stop, and it stops.
+saw steps: Steps behind me. They stopped when I did.
+ask _: Pata. Pata. It's right at your back.
+  - Turn round, quickly
+    set beto=turn
+    look behind
+    _: Nobody.
+    me: ...After you?
+    beto: ...Thank you. People run, usually. You can hear it in the heels.
+  - "After you, Betobeto-san."
+    set beto=after
+    beto: ...Oh! Thank you. It's so hard to get past people without frightening them.
+want beto: I walk all night, you know. If you had something for the feet? Just put it on the floor.
+  hint Those footsteps have been out in the storm, and wet is the worst of it.
+  hint Look on the shelf with the candles.
+  hint A towel or a blanket. Soap would be welcome too.
+  + towel blanket soap
+    beto: Nobody's ever asked after my feet.
+  ~ gloves
+    beto: I'm not certain I have those.
+  ~ *
+    beto: That's kind. I don't think I have a mouth.
+beto: Are you walking anywhere later? [beto=turn?I'd keep well behind. You turn round so quickly.:I'd keep a little way behind.]
+> futakuchi
+futakuchi: One small, sensible bento, please.
+_: From behind her head: "FIVE. AND THE POT."
+futakuchi: We're not speaking.
+ask futakuchi: She started it.
+  - "What did you eat before you fell out?"
+    set futa_peace=story
+    futakuchi: ...Our mother's rice balls. The sour ones. One big one, and we had to start at opposite ends.
+  - Ask the back mouth first
+    set futa_peace=back
+    _: "SOUR," says the back of her head. "LIKE MOTHER'S."
+    futakuchi: Well. She'll be like this all week.
+want futakuchi: One, then. Something we can share.
+  scroll One thing to eat, then. Something we can share.
+  hint Their quarrel may end over food their mother would know.
+  hint A rice ball breaks in two. A mochi purse has rice cake to share.
+  hint A plum onigiri is best. Other onigiri or a mochi purse will do.
+  + onigiri_plum
+    _: [quality=2?Two ends, two mouths, and a tidy middle. Somebody says sorry in it.][quality=1?They start at opposite ends. Somebody says sorry with her mouth full.][quality=0?It breaks in two by itself. They both say sorry to the rice.]
+  + onigiri_salmon onigiri_plain
+    futakuchi: [quality=2?Hers were sour. She'd have liked your corners, though.][quality=1?Hers were sour. This is nice as well. Don't tell her.][quality=0?Hers were sour. They looked just like this, though. Like a shoe.]
+  + oden_mochi
+    futakuchi: [quality=2?There's something shut up inside. ...No, we saw it together.][quality=1?There's a rice cake inside. ...No, we saw it at the same time.][quality=0?It's come open. ...No, we saw the rice cake at the same time.]
+  ~ *
+    futakuchi: She'd take the bigger half. So would I.
+ask _: She puts a coin on the counter. Her hair puts the same again next to it.
+  - "It's paid for. Both halves."
+    yen back
+    set paid_futa
+    futakuchi: Both? ...She heard that.
+  - "One hand wipe, or two?"
+    set futa_sticks
+    futakuchi: Two. She won't use hers.
+    _: "WILL," says the hair.
+< futakuchi
+call m_river
+orders 1
+sfx door
+> crane
+crane: I'm sorry. I saw the candle. I can go again when it stops.
+_: She's soaked through, and holding one arm.
+want crane: Please don't go to any trouble.
+  scroll She's soaked through and holding one arm. "Please don't go to any trouble."
+  hint She came in soaked, and she's too polite to ask.
+  hint The shelf with the candles has something to dry her.
+  hint A towel or a blanket.
+  + blanket towel
+    crane: It's warm already. ...You'll want it back?
+    me: No.
+  + scarf
+    set crane_scarf
+    crane: Somebody dropped a stitch here, and carried on.
+  ~ tea_cup coffee_cup
+    crane: I'd spill it. I can't feel my fingers.
+  ~ *
+    crane: You're kind. I'm dripping on it.
+ask crane: I can work. I'm careful with my hands. I wouldn't need much.
+  - "There's an apron on the hook. No hurry."
+    set crane=apron
+    crane: ...It's the right length.
+  - "Rest first. Then we'll see."
+    set crane=rest
+    crane: Rest first. ...I can do that.
+  - "What happened to your arm?"
+    set crane=arm
+    crane: I was caught in something. Someone let me out. It was a long time ago.
+saw crane: A woman came in out of the storm, holding one arm. White hair, one red lock.
+set coworker
+< crane seat
+weather clear
+_: The rain has stopped.
+beto: If you were thinking of a walk.
+look backsoon
+use backsoon: Hang the sign | Betobeto-san would like a walk. Hang the sign on the way out.
+phase break
+mood outside
+ask beto: You choose. I'll be behind.
+  - "The bridge."
+    go bridge: The bridge is at the left-hand end of the street.
+    beto: You're not walking fast.
+    me: No.
+    look water
+    use water: Lean on the rail | You could stop on the bridge for a bit.
+    beto: I walked here with the last clerk. They went on over, and I couldn't hear their feet any more.
+    saw beto_clerk: Betobeto-san walked to the bridge with the last clerk. Halfway over, the clerk's footsteps stopped making a sound.
+    set beto_walk=bridge
+  - "The hill."
+    go hill: The steps up the hill are to the left of the shop.
+    beto: There. That's my favourite. Grass, and somebody else.
+    look stump
+    use stump: Sit down | There's a tree stump by the path.
+    _: The stump creaks. Then it creaks again.
+    set beto_walk=hill
+go shop: The shop is back the way you came.
+use till: Close the till | The till is where it always is. The candle's still going.
+phase dawn
+mood dawn
+fx clear
+_: The lights come back.
+show register
+look photos
+_: The wind has blown the staff register open.
+use photos: Read the register | The staff register is on the wall behind the counter.
+_: Every clerk since the beginning, in ink. The last name has been cut out with a small knife.
+saw cutname: The last name has been cut out of the staff register, with a small knife.
+show parade
+_: The parade is late tonight. All of them are still dripping.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - Betobeto-san stops when you stop
+    set line6=steps
+    saw mine_6: Betobeto-san stops when you stop.
+  - The woman from the storm apologised for coming in
+    set line6=sorry
+    saw mine_6: The woman from the storm apologised for coming in.
+  - Both of the long-haired lady's mouths miss the same rice balls
+    set line6=mother
+    saw mine_6: Both of the long-haired lady's mouths miss the same rice balls.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+# The storm is there before the page is. It takes the place of one line above, so that saves keep theirs.
+== n6_draught
+wait 1.5
+sfx thunder
+wait 2
+sfx wind
+wait 1
+set lamp_6=out
+look light
+_: There's a gap in the window frame. The wind has found it.
+use light: Light the lamp | The draught has put the lamp out. It stands on the floor by the desk.
+set lamp_6

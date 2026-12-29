@@ -1,0 +1,183 @@
+<link rel="icon" href="data:," />
+<style>
+  body {
+    margin: 0;
+    background: #243348;
+    color: #fee6bf;
+    font: 20px Georgia;
+    text-align: center;
+  }
+  div {
+    position: absolute;
+    bottom: 18px;
+    width: 100%;
+  }
+</style>
+<div></div>
+<script type="module">
+  import * as T from 'three/webgpu'
+  import { createHands } from '/src/game/hands/index.ts'
+  const r = new T.WebGPURenderer({ forceWebGL: location.search.includes('webgl'), antialias: true })
+  await r.init()
+  r.setSize(innerWidth, innerHeight)
+  document.body.appendChild(r.domElement)
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(56, innerWidth / innerHeight, 0.05, 30)
+  camera.position.y = 1.6
+  scene.add(camera)
+  scene.background = new T.Color('#243348')
+  const wall = new T.Mesh(new T.BoxGeometry(1, 1, 0.01), new T.MeshBasicMaterial({ color: '#34465b' }))
+  wall.position.z = -0.31
+  camera.add(wall)
+  import { loadProps, prop } from '/src/game/props.ts'
+  await loadProps()
+  let singlePress = false,
+    now = 0,
+    result,
+    sounds = []
+  const h = createHands({
+    camera,
+    settings: () => ({ singlePress, reducedMotion: singlePress }),
+    tip: (t) => (document.querySelector('div').textContent = t),
+    sound: (n) => sounds.push(n),
+    prop: (name) => prop(name, true),
+  })
+  function draw() {
+    r.render(scene, camera)
+  }
+  function advance(t) {
+    for (let i = 0; i < Math.round(60 * t); i++) h.update(1 / 60, (now += 1 / 60))
+  }
+  function counts() {
+    draw()
+    let n = 0
+    camera.traverse(() => n++)
+    return [n, r.info.memory.geometries]
+  }
+  function tap() {
+    h.press(true)
+    h.press(false)
+  }
+  async function play(a, mode, phase) {
+    const fast = mode === 'short',
+      dt = (t) => advance(t / (fast ? 2.45 : 1))
+    if (!phase) {
+      singlePress = mode === 'single'
+      result = undefined
+      sounds = []
+      h.start(a, { short: fast }).then((v) => (result = v))
+      if (a === 'oden') h.wheel(1)
+      if (a === 'rice') h.wheel(-1)
+      dt(0.22)
+    } else if (phase === 1) {
+      if (singlePress) {
+        tap()
+        dt(2)
+      } else if (a === 'oden') {
+        h.press(true)
+        dt(1.4)
+        h.press(false)
+        dt(1.1)
+      } else if (a === 'rice') {
+        tap()
+        dt(1)
+        tap()
+        dt(1)
+        tap()
+        dt(0.22)
+      } else if (a === 'micro') {
+        h.move(160, 0)
+        dt(2)
+      } else if (['coffee', 'tea', 'kettle'].includes(a)) {
+        h.press(true)
+        dt(2)
+      } else if (a === 'lanterns') {
+        tap()
+        dt(2)
+      } else {
+        for (let i = 0; i < (fast ? 50 : 60); i++) {
+          h.move(14 * Math.cos(i * 0.11), 12 * Math.sin(i * 0.11))
+          dt(0.033)
+        }
+      }
+    } else if (phase === 2) {
+      if (singlePress) dt(a === 'rice' ? 1.68 : a === 'oden' ? 2.4 : a === 'micro' ? 2.53 : 2.26)
+      else if (a === 'oden') dt(2)
+      else if (a === 'rice') {
+        dt(0.78)
+        tap()
+        dt(0.72)
+      } else if (a === 'micro') {
+        dt(2)
+        tap()
+        dt(0.57)
+      } else if (['coffee', 'tea', 'kettle'].includes(a)) {
+        dt(1.86)
+        h.press(false)
+        dt(0.26)
+      } else if (a === 'lanterns') {
+        tap()
+        dt(1.8)
+        tap()
+        dt(0.3)
+      } else {
+        for (let i = 0; i < (fast ? 50 : 60); i++) {
+          h.move(-30 * Math.cos(i * 0.11), 24 * Math.sin(i * 0.11))
+          dt(0.033)
+        }
+      }
+    } else {
+      dt(1.3)
+      await Promise.resolve()
+      return { result, busy: h.busy, sounds }
+    }
+    if (!h.busy) throw Error(a + ' ' + mode + ' finished before capture')
+    draw()
+  }
+  for (const name of [
+    'umbrella_red',
+    'oden_daikon',
+    'oden_egg',
+    'oden_konnyaku',
+    'oden_chikuwa',
+    'oden_mochi',
+    'oden_kombu',
+    'ladle',
+    'bowl_empty',
+    'bowl_oden',
+    'onigiri_salmon',
+    'onigiri_plum',
+    'onigiri_plain',
+    'rice_ball',
+    'bento',
+    'bento_hot',
+    'coffee_cup',
+    'tea_cup',
+    'soup_flask',
+    'brush',
+    'mop',
+    'towel',
+    // what the jobs show and nobody carries
+    'bowl_broth',
+    'oden_tray',
+    'coffee_empty',
+    'tea_empty',
+    'kettle_open',
+    'coffee_pot',
+    'tea_kettle',
+    'water_jug',
+  ]) {
+    h.hold(name)
+    advance(0.1)
+    draw()
+  }
+  h.hold(null)
+  // the hands of every job are kept once made, so they belong to the starting count
+  for (const a of ['oden', 'rice', 'coffee', 'tea', 'micro', 'paint', 'broth', 'windows', 'lanterns', 'floor', 'kettle']) {
+    h.start(a, { short: false })
+    advance(0.1)
+    draw()
+    h.cancel()
+  }
+  window.demo = { h, play, advance, draw, counts, gpu: !!r.backend.isWebGPUBackend }
+</script>

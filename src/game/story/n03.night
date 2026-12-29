@@ -1,0 +1,212 @@
+== n3 Familiar Sounds
+weather fog
+mood dusk
+clerk fog: In fog, don't trust your eyes. Listen to the shop before you go out in it.
+use desk: Read the scroll on the desk | Tonight's page is on the desk, under the window.
+if line2
+  _: Under your line, in crayon again: "[line2=plant?Plants don't hum.][line2=knot?Mine don't.][line2=cups?I washed the second one.]"
+look window
+use window: Listen at the window | The clerk's note said to listen first.
+_: The fridge hums a little flat. The sign in the shop window buzzes twice, then stops, then buzzes twice.
+go shop: The shop is downstairs.
+prep
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+> office
+office: Took me twenty minutes to cross the road. I said good evening to a postbox. [prep:windows?Then I saw your window.]
+if scarf_given
+  office: You had a scarf, didn't you? Red one. ...None of my business.
+want office: Something hot I can hold in both hands. I can't feel them.
+  hint Fingers that stiff would drop a bowl of broth.
+  hint The hot case has something, and so do the kettle and coffee machine.
+  hint A steamed bun. Tea or coffee would do.
+  + nikuman
+    set office_hands=bun
+    office: Ah. Yes. Give me a minute with this.
+  + coffee_cup
+    set office_hands=cup
+    office: [quality=2?Exactly to the line. They're coming back, one finger at a time.][quality=1?That'll do. They're coming back, one finger at a time.][quality=0?There's a line on this cup. I like your way better. It's warmer.]
+  + tea_cup
+    set office_hands=cup
+    office: [quality=2?My daughter used to hold hers like this. Exactly this full.][quality=1?My daughter used to hold hers like this, before she'd drink it.][quality=0?My daughter poured me one like this once. She was four.]
+  ~ oden_daikon oden_egg oden_konnyaku oden_chikuwa oden_mochi oden_kombu
+    office: That smells like home. I'd drop the bowl, though. I can't tell where my fingers stop.
+  ~ *
+    office: Hot, I meant. Sorry. My mouth's gone too.
+office: And here's one for whoever's next. I do it most nights. It always feels as if there's someone behind me.
+yen 200
+set office_gift
+saw office_gift: The office worker pays for whoever's next.
+< office
+call n3_bell
+orders 2
+phase two
+fx two
+< baker
+mood two
+orders 1
+> lanternghost
+lanternghost: Boo.
+lanternghost: Sorry. Habit. The gentleman with the egg pays for my dinner, most nights. He's never once turned round.
+want lanternghost: Something warm, please. No drips. I'm paper.
+  hint Broth or anything in a cup would put him out. Solid food is safe.
+  hint Look for dry food at the hot case or the rice board.
+  hint A steamed bun is best. A rice ball or dango will do.
+  + nikuman onigiri_* pan_melon dango bento_hot
+    lanternghost: [quality=2?Not a crumb loose. Tell him... no, don't. He'd only worry.][quality=1?Tell him... no, don't. He'd only worry.][quality=0?It leans, like me. Tell him... no, don't. He'd only worry.]
+  ~ oden_* coffee_cup tea_cup
+    lanternghost: Oh, no, no. You'd put me out.
+  ~ *
+    lanternghost: Is that warm? I can't tell. I'm on fire.
+< lanternghost
+> urashima
+urashima: Excuse me! Which way's the beach? It was here yesterday. I only went out for lunch. The turtle was paying.
+want urashima: And a Peach Water, please. It'll have a peach on it. Everybody's drinking it.
+  scroll A Peach Water, please. It'll have a peach on it. Everybody's drinking it.
+  hint It comes in a glass bottle, with a woman on the label.
+  hint Look in the drinks fridge.
+  hint Peach Water.
+  + peach_drink
+    urashima: It's pink. You could see through it yesterday.
+  ~ ramune milk_bottle tea_bottle
+    urashima: No, the peach one! I promised to bring it back.
+  ~ *
+    urashima: You're new, aren't you? It's a drink.
+ask urashima: What's this number, on the bottom?
+  - "That's the year."
+    set ura=told
+    urashima: Ah. ...That's a big one.
+    urashima: They'll have kept me some dinner, though.
+  - "It's a batch number."
+    set ura=spared
+    urashima: That's what I thought. Good. I'd have looked silly.
+  - Say nothing
+    set ura=silent
+    urashima: ...The one before you did that. Went quiet, just like that.
+saw urashima: A young fisherman wants an old kind of Peach Water. He only went out for lunch.
+urashima: The clerk with the beard said you'd keep one for me.
+< urashima
+> kitsune
+kitsune: Beard? The clerk was a tall woman. Beautiful handwriting. Cold hands.
+want kitsune: [kitsune_two?We will both have what we had last time. One cup will do, tonight.:What I had last time, please. I shall not make it difficult.]
+  sketch mirror
+  hint You've poured this for the same guest before.
+  hint The kettle's behind the counter, near the stairs.
+  hint Pour a cup of tea.
+  + tea_cup
+    kitsune: [quality=2?Perfect. She never spilled, either.][quality=1?Thank you. She always gave the pot a turn first.][quality=0?You have your own way of pouring. So had she.]
+  ~ *
+    kitsune: I did not have that. She did not have it either.
+saw contradict: The fisherman remembers a clerk with a beard. The fox lady remembers a tall woman.
+kitsune: Do go out and look at the street. Somebody has put it away wrong.
+< kitsune
+look backsoon
+use backsoon: Hang the sign | The fox lady said to look at the street. Hang the sign first.
+phase break
+mood outside
+go street: The front door is open.
+fx fog
+ask _: You can't see your own feet. There are three sounds out here.
+  - Follow the buzzing
+    look window
+    use window: Listen | The buzzing comes from the shop front, to the right of the door.
+    _: Twice, and a stop. It's the sign in the shop window. Now you know which way home is.
+    set fog_ear
+    show fog_door
+    look fog_door
+    _: There's a door standing in the road. There wasn't one when you came out.
+  - Follow the water
+    look water
+    use water: Listen | The water is at the right-hand end of the street.
+    _: It sounds just like the stream. The stream's at the other end.
+    show fog_door
+    look fog_door
+    _: There's a door standing in the road. There wasn't one when you came out.
+  - Follow the humming
+    look postbox
+    use postbox: Listen | The humming is by the postbox, to the right of the shop.
+    _: The lamp over the postbox only hums the one note. The rest of the tune was you.
+    show fog_door
+    look fog_door
+    _: There's a door standing in the road. There wasn't one when you came out.
+look fog_door
+use door: Try the handle | The door is in the middle of the road.
+ask _: It's locked. There's a light on inside, and no house behind it.
+  - Knock
+    set fogdoor=knock
+    _: Somebody knocks back, in the same rhythm.
+  - Slide a rice cracker under it
+    set fogdoor=gift
+    _: Somebody pulls it in from the other side. Then there's crunching.
+  - Walk round it
+    set fogdoor=around
+    use door: Look at the back | The door has another side.
+    _: The back is another front. It has a handle of its own, and that's locked too.
+saw fogdoor: A door in the road, in the fog. A light on inside, and no house.
+_: You can hear the fridge from here. Still a little flat.
+go shop: The fridge is humming in the shop. Go toward it.
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+hide fog_door
+unlock tea
+sfx unfold
+if tanuki=accept
+  _: The till is two hundred yen over. There's a note, in terrible handwriting.
+  _: "For the paper lantern fellow's next one. DO NOT TELL HIM WHO."
+  set tanuki_pays
+if tanuki=refuse
+  > tanuki
+  tanuki: I've made you a price list. It's better than yours. Everything costs a story.
+  ask tanuki: Also, I'm looking for a job. The two things are connected.
+    - "You start tomorrow. Real coins only."
+      set tanuki_hired
+      tanuki: Real coins. Right. ...Which ones are the real ones?
+    - "Come back when the list has numbers on it."
+      tanuki: Numbers! Everyone's obsessed.
+  < tanuki
+if tanuki=barter
+  _: There's another piece of the tanuki's map under the door. It has a tree on it, and HERE, underlined five times.
+  set map_two
+show parade
+_: You try to count the parade. You lose your place at the snail with a house on its back.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - The office worker says good evening to postboxes
+    set line3=postbox
+    saw mine_3: The office worker says good evening to postboxes.
+  - The fisherman looks at the bottom of the bottle first
+    set line3=bottle
+    saw mine_3: The fisherman looks at the bottom of the bottle first.
+  - The lantern says boo, and then sorry
+    set line3=boo
+    saw mine_3: The lantern says boo, and then sorry.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+# Somebody in the fog who cannot find the door. They want nothing but to stand inside for a minute.
+== n3_bell
+sfx bicycle
+wait 2
+sfx bicycle_far
+ask _: A bicycle bell, out in the fog. Then again, further off.
+  - Flick the sign off and on
+    look window
+    show sign_blink
+    wait 3
+    hide sign_blink
+    > baker
+    baker: Your light went off and on. I thought, that's a shop, or it's a lighthouse.
+  - Go out and ring back
+    go street: The bicycle by the shop has a bell too.
+    look bicycle
+    use bicycle: Ring the bell | The bicycle by the shop has a bell too.
+    sfx bicycle
+    wait 2
+    > baker
+    baker: I followed the bell. I was hoping it was mine.
+    go shop: The shop is right behind you.
+    >> baker
+baker: I've passed one postbox four times. We're on nodding terms.
+baker: I don't want anything. Can I stand here for a minute?
+< baker seat

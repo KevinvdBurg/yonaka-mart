@@ -1,0 +1,179 @@
+== n13 The Empty Stool
+weather clear
+mood dusk
+clerk usual: The usual for ________. Don't let me forget.
+use desk: Look at the scroll | The scroll is on the desk.
+_: You'd taken that for a page Haru hadn't got round to finishing.
+go shop: The shop is downstairs.
+prep
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+call m_exam
+if sour
+  call m_sour
+orders 0
+phase two
+show stool
+>> kitsune party4
+>> tanuki party3
+>> noppera party5
+fx two
+mood silence
+_: Nobody orders. They look at the end of the counter.
+look stool
+use stool: Look at the stool | They're all looking at the stool at the end of the counter.
+_: It's always been there. You've never seen anybody use it.
+show stool_tea
+look stool
+if kitsune_two
+  _: The fox lady has put the chipped cup by it. The chip's turned away. She doesn't look at you.
+else
+  _: Somebody has put the chipped cup by it. The chip's turned away.
+saw chip: The chipped cup, with the chip turned away from the empty stool.
+do draw_stool
+_: You leave it a little way out, the way you would for somebody. The seat's warm.
+if futa_peace
+  >> futakuchi counter2
+  show stool_split
+  look stool
+  _: The long-haired lady breaks a plain rice ball in two. She leaves both halves by the stool.
+else
+  look till
+  _: You know the till by now. One key on it is worn smooth. Plain onigiri. You hardly sell any.
+saw third: [futa_peace?A plain rice ball in two halves, by the stool.:The most worn key on the till is the one for plain onigiri.]
+if beto_walk
+  look door
+  beto: [line6=steps?I stop when you stop, you wrote. So did they. ]They used to walk in front of me, slowly. They'd stop at the step and wait, so I wasn't the last one in.
+  look stool
+else
+  look door
+  _: The doorstep is worn on one side, where somebody used to stand and hold the door.
+  look stool
+saw step: [beto_walk?Somebody used to stop at the step and wait for Betobeto-san.:The doorstep is worn on one side.]
+want forgotten: ([futa_peace?Nobody touches the two halves.:There's nobody on the stool.])
+  hint [futa_peace?Plain rice, left in halves. Somebody used to have a whole one.:The worn key on the till is the one for plain onigiri.]
+  hint Shape it yourself at the rice board behind the counter.
+  hint A plain salt onigiri, by the stool.
+  + onigiri_plain
+    set stool_food
+    hide stool_split
+    show stool_rice
+    look stool
+    _: [quality=2?You put it down by the stool. It stands up by itself.][quality=1?You put it down by the stool.][quality=0?It leans a bit. You put it down by the stool, the good side out.]
+  ~ onigiri_*
+    _: You nearly put it down. But theirs was plain.
+  ~ *
+    _: You hold it out to nobody for a while.
+want forgotten: (The rice is there. The chipped cup is empty.)
+  hint Haru poured two teas on the last night. One was for this stool.
+  hint The kettle's behind the counter, near the stairs.
+  hint Pour a cup of hot tea.
+  + tea_cup
+    set stool_tea
+    show stool_tea
+    look stool_tea
+    _: [quality=2?You fill the cup to the line, and turn the chip toward yourself.][quality=1?You fill the chipped cup, and turn the chip toward yourself.][quality=0?It's never the same amount twice. You turn the chip toward yourself.]
+  ~ *
+    _: The cup is still empty.
+look stool
+wait 3
+sfx stool
+fx stool
+>> forgotten stool
+_: The stool slides back by itself.
+wait 2
+ask _: You can see them if you don't look straight at them.
+  - "Good evening. The usual?"
+    set f_said=usual
+    _: The brush lines get a little darker.
+  - Say nothing, and pour yourself a tea
+    set f_said=cup
+    _: You drink yours. They drink theirs.
+  - Push the plate closer
+    set f_said=plate
+    hide stool_rice
+    look stool
+    _: The rice ball has gone. You didn't see it go.
+saw forgotten: The stool slid back by itself.
+hide stool_rice
+>> forgotten far
+look forgotten
+_: When they've finished, they get up, and wait by the door, to see who's last.
+look backsoon
+use backsoon: Hang the sign | They're waiting at the door for you. Hang the sign, and go with them.
+phase break
+mood tender
+< all
+_: They set off up the steps beside the shop.
+go hill: They went up the hill. The steps are to the left of the shop.
+>> forgotten far
+>> clerk hut
+look clerk
+> clerk hut
+clerk: ...You gave them dinner.
+clerk: I've been walking with them since last winter. I never once thought of dinner.
+ask clerk: You can see me. That's new.
+  - "Haru."
+    set f_haru=name
+    clerk: ...Say that again some time. Not now.
+  - "The kettle's on."
+    set f_haru=kettle
+    clerk: Is it still ticking? It does that as it warms.
+  - "You left a stool out."
+    set f_haru=stool
+    clerk: I couldn't think what else to do for them.
+if scarf_given
+  clerk: Is that your scarf, on the little one? He showed me. He's very proud of it.
+clerk: I can't come home, though. If I'm remembered, then they're alone again.
+if why_said=me
+  clerk: They tell me you worked it out. I thought I'd been so tidy.
+if why_said=child
+  clerk: She told you, didn't she. She's never kept a secret longer than a year.
+if line9=ruler
+  clerk: You wrote that I drew round it first. I wanted it to be neat.
+_: You've still got Haru's last note. "The usual for", and then a gap.
+look stump
+use stump: Unroll the scroll | There's a tree stump you could sit on, and a gap in the scroll where a name should be.
+fx paint
+_: You paint an apron, and a big round hat. You don't know the traveller's name, so you write what you do know.
+_: "Plain rice. Tea. Waits at the step."
+saw written: I painted Haru, and somebody in a big round hat. "Plain rice. Tea. Waits at the step."
+fx clear
+forgotten: ...Thank you for the rice.
+clerk: ...Is there any of that tea left?
+< all
+if f_haru
+  me: [f_haru=kettle?I told you. The kettle's on.:I'll put the kettle on.]
+  go shop: They've gone down to the shop, for the tea.
+  >> forgotten stool
+  >> clerk counter
+  look clerk
+  want clerk: I keep wanting to go round the counter and make it myself.
+    scroll I keep wanting to go round behind the counter and make the tea myself.
+    hint Up on the hill, Haru asked if there was any tea left.
+    hint The kettle's behind the counter, near the stairs.
+    hint Pour a cup of tea and give it to Haru.
+    + tea_cup
+      sfx slurp
+      clerk: [quality=2?...You pour it better than I did.][quality=1?...So this is what it's like on this side.][quality=0?...You do it like me. Nobody ever told me I did it wrong.]
+    ~ *
+      clerk: It was the tea I was thinking about, all the way down.
+  if told_clerk=warm
+    clerk: Someone told me once this was the warmest place they knew. It's warmer on this side.
+  if told_clerk=lonely
+    clerk: Someone told me once that around four, someone always comes in. I never thought it'd be me.
+  >> forgotten far
+  look forgotten
+  _: The traveller has gone to hold the door.
+  clerk: I'm coming. Leave the cup. I'll do it tomorrow.
+  < clerk
+  < forgotten
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+show parade
+_: The parade's in no hurry this morning. You watch it until the very last one has gone by.
+go room: Your room is up the stairs.
+use desk: Paint tonight's page | Tonight's page is empty.
+end

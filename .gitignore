@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+*.blend
+*.blend1
+__pycache__/
+.cache/
+
+# Pictures made by the checks, and notes taken with P in development
+/captures/
+
+# Made by npm run download
+/release/

@@ -1,0 +1,257 @@
+== n2 Umbrella Weather
+weather showers
+mood dusk
+if !scarf_given
+  me: The scarf's still damp from last night.
+clerk umbrellas: Nobody forgets an umbrella. Keep every one. They come back for them.
+use desk: Read the scroll on the desk | Tonight's page is on the desk, under the window.
+if line1
+  _: Under your own line, in red crayon: "[line1=egg?And on Wednesdays?][line1=coat?I know why.][line1=leaf?Count them in the morning.][line1=coin?He had two.][line1=north?Then where's south?]"
+go shop: The shop is downstairs.
+if !six
+  > child
+  child: He's still cold. The littlest one. It's all right, he's used to it.
+  want child: I counted your shelf again.
+    scroll The littlest one is still cold. Last night the hats ran out before they got to him.
+    hint Last night's count of hats came up one short.
+    hint The smallest statue is still bare. Something warm that will go on a head.
+    hint A towel would cover it. So would your own scarf.
+    + scarf
+      set scarf_given, six
+      child: ...You'd be cold.
+      me: I've got a heater.
+      _: You haven't.
+    + towel
+      set six
+      child: He'll look like he's been in the bath. He'll like that.
+    + hat_knit
+      set six
+      child: That's the right sort.
+    ~ gloves
+      child: He has no hands.
+    ~ *
+      child: On his head?
+  < child
+  unlock garden
+  sfx unfold
+  saw garden: The sixth statue is covered, and a moss garden grew on the roof.
+prep
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+> student
+student: Is this the one that's open, everywhere else is shut, properly shut, with the chairs up
+want student: Something to keep me awake. I've got an exam in nine hours and I'm on chapter two.
+  hint Barley won't manage it. It has to be strong, or give you a shock.
+  hint Pour something hot behind the counter, or find something sour.
+  hint Coffee or tea. A mikan or a plum onigiri would do it, too.
+  + coffee_cup
+    set student_usual=coffee
+    student: [quality=2?Oh, that's proper coffee. That's nasty. Thank you.][quality=1?Hot. Bitter. Fine. Chapter three.][quality=0?Is that the right amount? Don't ask me. I'm only on chapter two.]
+  + tea_cup
+    set student_usual=tea
+    student: [quality=2?My gran makes it this strong when the tax man comes. Perfect.][quality=1?My gran makes this when the tax man comes. It's the same feeling.][quality=0?My gran measures it like that too. She says she doesn't measure it.]
+  + mikan onigiri_plum
+    set student_usual=sour
+    student: [quality=2?AAH. It looks so neat, and it BITES. My whole face is awake.][quality=1?AAH. My whole face is awake. My face could sit the exam.][quality=0?AAH. It's the shape of a shoe and it BITES. I'm so awake.]
+  ~ blanket towel hat_knit
+    student: I'd fall asleep in that.
+  ~ *
+    student: I'd fall asleep holding that.
+ask _: There's a stack of bags under the counter.
+  - "Do you need a bag?"
+    set student_bag
+    student: I need a brain. Do you do those? No bag.
+  - Reach for one
+    student: A bag? It's going straight in my mouth.
+ask student: Can I sit in the window? I'll be no trouble. I'll be like a plant.
+  - "Stay as long as you like."
+    set student_seat
+    student: Nobody says that. They say as long as you buy something.
+  - "Until two. We get a different crowd after two."
+    student: Clubbers?
+    me: Something like that.
+< student seat
+> granny
+granny: Move, move, wet old woman coming through. I could smell that pot from the bridge.
+granny: The last clerk used to stand just there. Lovely manners. The name's gone. Don't ask me.
+want granny: Give me the one that's tied in a knot. My husband used to tie those, and he was terrible at it.
+  hint Just one thing you sell is tied by hand, and it comes from the sea.
+  hint It's in the oden pot.
+  hint Oden with knotted kombu.
+  + oden_kombu
+    granny: [quality=2?Loose! Just like his. And not a drop spilt. That's not like him.][quality=1?Loose! Ha. Just like his.][quality=0?Loose! And it's slid right under the soup. That's him all over.]
+  ~ oden_mochi
+    granny: That's a bow. He never got as far as a bow.
+  ~ oden_*
+    granny: Very nice. Where's the knot?
+  ~ *
+    granny: I've three teeth, dear. Don't waste them.
+if student_seat
+  granny: You, in the window. Does it end well, that book?
+  student: I'll know in eight hours.
+  granny: I always read the end first. At my age it's only sensible.
+  student: ...The answers are at the BACK.
+< granny
+orders 1
+phase two
+if !student_seat
+  student: It's two. I said I'd be like a plant, not that I'd be one. Good night.
+  < student
+show umbrellas
+fx two
+mood two
+look umbrellas
+_: There were only four umbrellas by the door this morning.
+orders 1
+look umbrellas
+_: One of the umbrellas is shivering. It stops when you look.
+> kappa
+kappa: The one with the bamboo handle is mine. I am left-handed, because I am excellent.
+# Answered with the hands (hands/handles.ts): these answers are never read out before the pick. pieces/handles.ts knows them by their words.
+ask kappa: With the hook towards you, the left side is the worn one.
+  - Worn on the right
+    kappa: That is a right-handed umbrella. I pity it.
+    set handle_right
+    call n2_handles
+  - Worn on the left, with a bite mark
+    kappa: I was teething. We do not speak of it.
+    set kappa_sharp
+  - It looks back
+    kappa: That one is not mine. That one is not an umbrella.
+    set handle_kasa
+    call n2_handles
+kappa: My usual is one cucumber. In the scroll you will write only "the usual".
+< kappa
+> kitsune
+kitsune: What a pleasant little place. Tea, if it is no trouble. Two cups.
+look mirror
+_: She came in alone. In the round mirror by the window, she has a tail.
+saw reflection: In the round mirror by the window, the fox lady has a tail.
+want kitsune: Two cups. I did say two.
+  scroll Tea, please. Two cups. I did say two.
+  hint The visitor came in alone, but the round mirror shows a tail.
+  hint The reflection is waiting too. Start with one cup from the kettle.
+  hint Pour a cup of tea, then pour another.
+  + tea_cup
+    kitsune: [quality=2?Not one leaf in it. Thank you. And the other?][quality=1?Thank you. And the other?][quality=0?What a daring amount. Thank you. And the other?]
+  ~ *
+    kitsune: How inventive. Tea, I think.
+want kitsune: (She has her tea. In the mirror, her reflection has nothing.)
+  hint Only one of the two who came in has been served.
+  hint The kettle has another cup in it.
+  hint Pour another tea and put it down.
+  + tea_cup
+    _: You put it down on the empty side. The tea drops by a finger's width.
+    set kitsune_two
+    kitsune: [quality=2?...As full as mine. Most people hand me both.][quality=1?...Most people hand me both.][quality=0?...She likes hers odd. Most people hand me both.]
+  ~ *
+    kitsune: She only drinks tea.
+kitsune: I shall come again.
+< kitsune
+hide umbrellas
+>> kasa stand
+look kasa
+ask _: [student_seat?Everyone has gone but the student, who hasn't looked up since chapter six.:Everyone has gone.] One umbrella is looking at you.
+  - Hold out your hand
+    set kasa=hand
+    sfx hop
+    >> kasa stand2
+    look kasa
+    _: It comes as far as the counter, and looks at your hand, and then at you.
+  - Put down a saucer of water, and don't look
+    set kasa=water
+    sfx hop
+    wait 1
+    sfx slurp
+    _: You don't look. The saucer's dry.
+  - "You're the worst umbrella I've ever seen."
+    set kasa=tease
+    _: Nobody has ever said anything so nice to it.
+saw kasa: The umbrella in the stand is a kasa-obake. It seems to think it works here.
+sfx hop
+>> kasa far
+look kasa
+_: It goes and stands by the door. It would like to be let out.
+look backsoon
+use backsoon: Hang the sign | You're going out. The sign on the door can say "back soon".
+phase break
+mood outside
+ask _: The umbrella looks toward the bridge. Then it looks toward the railway stop.
+  - Take it to the bridge
+    go street: The umbrella would like to be let out.
+    >> kasa far
+    wait 0.6
+    look kasa
+    go bridge: The bridge is at the left-hand end of the street.
+    >> kasa counter2
+    look water
+    look kasa
+    _: The umbrella has stopped short of the bridge. It won't go any further.
+    use water: Stand on the bridge | You could go and look from the bridge.
+    look kasa
+    _: It's watching the far bank.
+    saw kasa_bridge: The umbrella won't cross the bridge. It watches the far bank.
+    set kasa_bridge
+    < student fade
+  - Take it to the railway stop
+    go street: The umbrella would like to be let out.
+    >> kasa right
+    wait 0.6
+    look kasa
+    go stop: The railway stop is at the right-hand end of the street.
+    >> kasa far
+    look board
+    use board: Read the notice | There's a notice on the board.
+    _: LOST. ONE UMBRELLA, PATCHED. ANSWERS TO NOTHING. BELOVED.
+    look kasa
+    _: It's the clerk's handwriting. The umbrella is pretending it can't read.
+    saw kasa_notice: The clerk once put up a notice for the umbrella. "Answers to nothing. Beloved."
+    set kasa_notice
+    < student fade
+< kasa
+go shop: The shop is back the way you came.
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+sfx unfold
+unlock lost
+sfx beep
+show fax_paper
+look fax
+_: The fax machine isn't plugged in. It's printing something.
+use fax: Read the fax | The fax machine is behind the counter.
+hide fax_paper
+give fax
+saw fax: Head office can't find this shop on its list. "Please confirm that you exist."
+_: "We are unable to locate your branch on our list of branches. Please confirm that you exist."
+if student_seat
+  _: There's a note in the till, in yellow highlighter. "IOU one seat. Chapter nine!"
+>> kasa stand
+show parade
+_: The umbrella watches the parade through the glass, until the last drum has gone.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - The student promised to be like a plant
+    set line2=plant
+    saw mine_2: The student promised to be like a plant.
+  - The old woman's husband tied knots that came undone
+    set line2=knot
+    saw mine_2: The old woman's husband tied knots that came undone.
+  - The fox lady wants two cups, and tells you twice
+    set line2=cups
+    saw mine_2: The fox lady wants two cups, and tells you twice.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+== n2_handles
+ask kappa: Look again. With the hook towards you, the left side is the worn one.
+  - Worn on the right {!handle_right}
+    kappa: That is a right-handed umbrella. I pity it.
+    set handle_right
+    call n2_handles
+  - Worn on the left, with a bite mark
+    kappa: I was teething. We do not speak of it.
+  - It looks back {!handle_kasa}
+    kappa: That one is not mine. That one is not an umbrella.
+    set handle_kasa
+    call n2_handles

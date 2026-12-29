@@ -1,0 +1,185 @@
+== n10 Showa Night
+weather wind
+mood dusk
+_: Warm wind, in December. It smells of hair oil.
+clerk showa: Some nights the shop thinks it's 1978. Don't argue with it.
+go street: Tonight's page isn't on the desk. The wind has been in.
+use desk: Read tonight's page | The wind has left it against the post box.
+go shop: The sign on the shop door still says closed.
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+>> crane stand2
+call m_egg
+orders 1
+> student
+student: I got in! University! I go in spring, so I'm going to sit here every night until then and be annoying.
+want student: Have you got something to write on, I keep wanting to remember things
+  hint Memories need paper, and you sell more than one sort.
+  hint Try the shelf with the masks, or the rack under the window.
+  hint A notebook. A postcard or a magazine would do.
+  + notebook
+    student: Chapter one.
+  + postcard magazine
+    student: Not much room. Good. I go on a bit.
+  ~ *
+    student: I can't write on that. I've tried.
+ask student: I've got the money. I counted it all the way here.
+  - "It's paid for."
+    yen back
+    set paid_student
+    student: By WHO? How do I pay them back? ...Can I do it to somebody else?
+  - "Do you need a bag?"
+    set student_bag
+    student: I'm at UNIVERSITY. ...No. I'm going to carry it so that people can see.
+< student
+phase two
+< office fade
+hide cab_steam
+hide cab
+>> kasa stand
+fx showa
+mood two
+call n10_brown
+call m_song
+> urashima counter2
+urashima: Oh, good. Now it looks right.
+urashima: I left my Peach Water here when I went out. I'd only drunk half.
+show bottles
+look bottles
+ask _: There are three old glass bottles on the counter.
+  - The empty one
+    urashima: I wouldn't finish it without her. It's the one in the middle, look.
+  - The half-full one
+    set ura_bottle
+    urashima: That's mine! It's still cold.
+  - The one nobody's opened
+    urashima: Somebody else is late, then. Mine's the one in the middle, look.
+urashima: It wasn't yesterday, was it. When I left.
+ask urashima: You can say.
+  - "No. It's been a long time."
+    urashima: I think I've known since it went pink.
+  - Shake your head
+    urashima: ...No. I didn't think so.
+  - "Somebody kept your drink cold the whole time."
+    set ura_kept
+    urashima: ...They did, didn't they. That's quite a lot.
+ask urashima: I said I'd be back for dinner.
+  - "Write to them. There's a postbox outside."
+    set ura_end=letter
+    want urashima: What would I write it on?
+      scroll I'd like to write home. What would I write on?
+      hint The student wanted the same thing earlier tonight.
+      hint The rack under the window, or the shelf with the masks.
+      hint A postcard or a notebook.
+      + postcard notebook
+        _: He writes for a long time, and it comes out short.
+        _: "I am late. I am sorry. The sea was beautiful. What did you have for dinner?"
+      ~ *
+        urashima: I can't write on that. I've tried most things.
+    give letter
+    urashima: Would you post it? I'd only stand there.
+  - Say nothing, and listen to the radio with him
+    set ura_end=sit
+    _: They play both sides of a record.
+    urashima: She'd have liked this one.
+    urashima: I bought her a postcard, of the mountains. She never got further than the bridge. You have it. I wouldn't know what to put.
+saw ura_end: The fisherman found his bottle. It was still cold.
+< urashima
+> clerk
+hide bottles
+clerk: Hello. It's my first night. They gave me the apron, and then they all went home.
+clerk: I'm no good at sums. But I can stand still for hours.
+look kasa
+_: By the door, an umbrella can't take its eye off them.
+clerk: Is that umbrella looking at me?
+me: Yes.
+clerk: Oh, good. I thought it was only me.
+want clerk: Is there any dinner? I can pay. I came straight from the bus.
+  hint The new clerk has had nothing since the bus. Warm food is best.
+  hint The counter has hot things, and the rice board makes rice balls.
+  hint Oden, a steamed bun or a rice ball. Tea will do too.
+  + oden_* nikuman tea_cup coffee_cup bento_hot onigiri_*
+    set fed_clerk
+    clerk: [quality=2?...Oh. I'd like to be able to do that for somebody.][quality=1?That's the best thing that's happened since the bus.][quality=0?It's a bit wrong. So you can get it a bit wrong. Oh, good.]
+  ~ bento
+    clerk: Ooh. ...It's fridge-cold. I've been cold since the bus.
+  ~ *
+    clerk: That's nice. Is it dinner?
+ask clerk: Do you like it here? Honestly?
+  - "It's the warmest place I know."
+    set told_clerk=warm
+    clerk: Then I'll stay. If they'll have me.
+  - "You get lonely around four. Then someone comes in."
+    set told_clerk=lonely
+    clerk: Someone always comes in?
+    me: So far.
+  - "What's your name?"
+    set told_clerk=name
+    set haru
+    clerk: ...Haru. I'll write it down for you.
+if !haru
+  set haru
+  clerk: I'm Haru, by the way. People forget. It's all right.
+saw haru: 1978. The last clerk's first night. They'd come straight from the bus. The name is Haru.
+< clerk
+look kasa
+_: The umbrella watches them go.
+< kasa fade
+look backsoon
+use backsoon: Hang the sign | There's something of the fisherman's to take outside. Hang the sign first.
+phase break
+mood tender
+if ura_end=letter
+  go street: The post box is just outside, to the right of the shop.
+  look postbox
+  use postbox: Post the letter | The post box is the red pillar, to the right of the shop.
+  take letter
+  _: It falls for longer than the box is tall.
+else
+  give postcard
+  _: There's nothing written on the postcard. It's a sunny day in the picture.
+  go bridge: She never got further than the bridge, he said.
+  look water
+  use water: Hold up the postcard | You could hold the postcard up on the bridge.
+  wait 2
+  look sea
+  _: You can see down to the sea from here. No mountains, though.
+  take postcard
+go shop: The shop is back the way you came.
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+fx clear
+unlock post
+sfx unfold
+if ura_end=letter
+  _: There's an answer already, postmarked 1978. "Grilled mackerel. We saved you the big one."
+else
+  _: The new post room has a pigeonhole for things that never got sent. There's one postcard in it.
+show parade
+_: The lady with the long neck goes by in two parts. Nobody out there is asking for the beach.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - The fisherman bought her a card with mountains on it {ura_end=sit}
+    set line10=card
+    saw mine_10: The fisherman bought her a card with mountains on it.
+  - It took the fisherman a long time to write four lines {ura_end=letter}
+    set line10=card
+    saw mine_10: It took the fisherman a long time to write four lines.
+  - Haru is no good at sums
+    set line10=sums
+    saw mine_10: Haru is no good at sums.
+  - The student means to sit here every night and be annoying
+    set line10=annoying
+    saw mine_10: The student means to sit here every night and be annoying.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+# Two o'clock: somebody it happens to says so, and the calendar gives the year.
+== n10_brown
+set stirs=crane
+look crane
+crane: Oh. I've gone brown. So have you.
+set !stirs
+look calendar
+_: The calendar by the stairs has gone back to 1978. The radio promises a fine Sunday.

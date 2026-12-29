@@ -1,0 +1,22 @@
+import type { Settings } from '../contracts'
+export const defaultSettings: Settings = {
+  master: 0.8,
+  music: 0.65,
+  sound: 1,
+  voice: 1,
+  textSize: 1.25,
+  textSpeed: 'normal',
+  captions: false,
+  reducedMotion: false,
+  singlePress: false,
+  sensitivity: 1,
+  invertY: false,
+  keyTurn: 1,
+  quality: 'high',
+  dot: 'normal',
+  brightness: 1,
+  fov: 62,
+  keepPockets: false,
+  plainHeadings: false,
+  keys: { forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', turnLeft: 'ArrowLeft', turnRight: 'ArrowRight', lookUp: 'KeyI', lookDown: 'KeyK', use: 'KeyE', putBack: 'KeyR', scroll: 'Tab' },
+}

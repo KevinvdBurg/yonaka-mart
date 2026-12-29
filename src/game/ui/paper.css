@@ -1,0 +1,1511 @@
+@font-face {
+  font-family: Brush;
+  src: url(../../../assets/fonts/web/YujiBoku-Regular.woff2);
+}
+@font-face {
+  font-family: Sign;
+  src: url(../../../assets/fonts/web/YuseiMagic-Regular.woff2);
+}
+@font-face {
+  font-family: Maru;
+  src: url(../../../assets/fonts/web/ZenMaruGothic-Bold.woff2);
+  font-weight: 700;
+}
+.ym {
+  --ink: #202c48;
+  --red: #a12e1e;
+  --cream: #fff2cf;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: var(--ink);
+  font:
+    700 18px/1.42 Maru,
+    sans-serif;
+  z-index: 20;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+.ym * {
+  box-sizing: border-box;
+}
+.ym [hidden],
+.ym .paper:empty {
+  display: none !important;
+}
+.ym .paper {
+  background: var(--cream) url('./fibres.svg');
+  padding: 0.32em 0.8em;
+  clip-path: polygon(
+    0.6% 1%,
+    17% 0.1%,
+    53% 0.7%,
+    78% 0,
+    99.6% 0.8%,
+    100% 34%,
+    99.6% 57%,
+    100% 99.3%,
+    76% 100%,
+    45% 99.3%,
+    18% 100%,
+    0.4% 99%,
+    0 74%,
+    0.5% 47%,
+    0 14%
+  );
+}
+.ym .shade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: #111b34a8;
+}
+.ym section.paper {
+  width: min(90vw, 39em);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 1.2em 2em 1.45em;
+  border-block: 9px double #b8975d;
+  scroll-padding: 1em;
+  scrollbar-color: #835934 #edded0;
+}
+.ym section.menu,
+.ym section.title {
+  width: min(22em, 90vw);
+  text-align: center;
+}
+.ym section.title {
+  justify-self: start;
+  margin-left: 7vw;
+  transform: rotate(-1.5deg);
+}
+.ym section.scroll {
+  width: min(94vw, 59em);
+  border-inline: 18px double #755035;
+}
+.ym h1,
+.ym h2,
+.ym p {
+  margin: 0 0 0.45em;
+}
+.ym h1 {
+  font: 400 2.1em/1.15 Brush;
+  border-bottom: 2px solid #a87a51;
+  padding-bottom: 0.22em;
+}
+.ym h1:after {
+  content: '夜';
+  display: inline-block;
+  font: 400 0.55em/1 Brush;
+  padding: 0.1em;
+  color: var(--red);
+  border: 0.09em solid;
+  transform: rotate(8deg);
+  margin-left: 0.5em;
+}
+.ym .title h1 {
+  font-size: 2.15em;
+}
+.ym h2,
+.ym .strip,
+.ym .left > :first-child {
+  font: 400 1.2em/1.35 Sign;
+  color: var(--red);
+}
+.ym button {
+  display: block;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0.32em 0.62em;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  width: 100%;
+  border-bottom: 1px solid #caae79;
+}
+.ym .menu button,
+.ym .title button {
+  text-align: center;
+  font-family: Sign;
+}
+.ym button:disabled {
+  color: #715944;
+  cursor: default;
+}
+.ym button:hover:enabled {
+  background-color: #ead6a8;
+}
+.ym button:focus:enabled {
+  outline: 2px solid #f6cf83;
+  outline-offset: -4px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.ym small {
+  display: block;
+  font-size: 0.84em;
+}
+.ym button[aria-pressed]:before {
+  display: inline-block;
+  content: '○';
+  width: 1.6em;
+}
+.ym button[aria-pressed='true']:before {
+  content: '●';
+  color: #d65536;
+}
+.ym .controls,
+.ym .orders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1em;
+  margin-bottom: 0.6em;
+}
+.ym section:has(.controls) {
+  width: min(94vw, 45em);
+  text-align: left;
+  transform: none;
+  justify-self: center;
+  margin: 0;
+}
+.ym .orders button {
+  display: grid;
+  grid-template-columns: 2em 1fr auto;
+  align-items: center;
+  text-align: left;
+  gap: 0.22em;
+  padding: 0.6em 0.3em;
+}
+.ym .orders svg {
+  width: 2em;
+  grid-row: span 2;
+  transform: rotate(-5deg);
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.ym .orders button:focus svg {
+  stroke: #f9cb84;
+}
+.ym .orders small {
+  grid-column: 2/-1;
+}
+.ym .orders strong {
+  font-size: 0.82em;
+  background: #efd198;
+  color: var(--ink);
+  padding: 0.12em 0.4em;
+}
+.ym .orders .stamp {
+  transform: rotate(-7deg);
+  color: var(--red);
+  background: var(--cream);
+  border: 3px double;
+}
+.ym .pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5em;
+}
+.ym .controls {
+  grid-auto-flow: column;
+}
+.ym .pages button {
+  width: auto;
+}
+.ym .entries {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1em;
+}
+.ym .entries > div:first-child {
+  padding-right: 1em;
+  border-right: 1px solid #caae79;
+}
+.ym .entries > div:last-child {
+  padding-left: 1em;
+}
+.ym .entries > div:empty {
+  display: none;
+}
+.ym .entries > div:empty + div,
+.ym .entries > div:has(+ div:empty) {
+  grid-column: 1 / -1;
+  padding: 0;
+  border: none;
+}
+.ym .hud > *,
+.ym .alerts,
+.ym .caption,
+.ym .speech,
+.ym .error {
+  position: absolute;
+}
+.ym .left,
+.ym .yen,
+.ym .alerts {
+  top: 3vh;
+}
+.ym .left {
+  left: 2vw;
+  max-width: 62vw;
+}
+.ym .left > * {
+  width: fit-content;
+  margin-bottom: 0.2em;
+}
+.ym .yen,
+.ym .bag {
+  right: 2vw;
+}
+.ym .bag {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  align-items: end;
+  gap: 0.3em;
+  bottom: 2vh;
+  max-width: 80vw;
+  font-size: 0.82em;
+  row-gap: 1em;
+}
+.ym .bag span {
+  max-width: 18vw;
+  border-top: 4px solid #c49559;
+}
+.ym .bag .held {
+  transform: translateY(-0.65em);
+  background-color: var(--red);
+  color: white;
+}
+.ym .idle > .left {
+  opacity: 0.94;
+  transition: opacity 1s;
+}
+/* at rest only what is in your hand; the row unfolds while you choose (ui/index.ts, pockets) */
+.ym:not(.keep) .bag:not(.out) > :not(.held),
+.ym:not(.keep) .bag:not(.out) i,
+.ym .bag:is(.out, .told) em {
+  display: none;
+}
+/* what is in the till: a few seconds, when there is a reason (ui/index.ts, linger) */
+.ym .hud > .yen {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.ym .hud > :is(.out, .stay),
+.ym.keep .hud > .yen {
+  opacity: 1;
+}
+/* up to five things stand side by side; their names break rather than fall into a second row */
+.ym .bag:not(:has(span:nth-of-type(6))) {
+  flex-wrap: nowrap;
+}
+.ym .bag:not(:has(span:nth-of-type(6))) span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.ym .pinned.right {
+  left: auto;
+  right: 2vw;
+}
+/* the notes at the side go over when the order lies there */
+.ym:has(.pinned.right:not(:empty)) .alerts {
+  right: auto;
+  left: 3vw;
+}
+.ym .left > .gone {
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.ym .prompt,
+.ym .tip,
+.ym .speech,
+.ym .error {
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+}
+
+
+/* always the same place: under the ceiling, over every sign, face and prompt */
+.ym .caption {
+  top: 2.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(96vw - 11em);
+  padding-block: 0.1em;
+  line-height: 1.2;
+  text-align: center;
+  background: var(--ink);
+  color: white;
+}
+/* the hour stands in the scroll as well: it waits for the sound */
+.ym:has(.caption:not(:empty)) .left {
+  visibility: hidden;
+}
+.ym .alerts {
+  right: 3vw;
+  top: 13%;
+  max-width: 39vw;
+}
+.ym .alerts > * {
+  margin-bottom: 0.2em;
+}
+/* low and narrow, so that hands and counter stay in the picture. The paper is drawn behind the words: the name lies over its upper edge */
+.ym .speech {
+  bottom: 2.2vh;
+  width: min(94vw, 36em);
+  max-width: 94vw;
+  padding: 0.95em 2.3em 0.6em 1.5em;
+  max-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  background: none;
+  clip-path: none;
+  pointer-events: auto;
+}
+.ym .speech::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cream) url('./fibres.svg');
+  border-bottom: 6px double #ad875a;
+  clip-path: polygon(0.6% 1%, 17% 0.1%, 53% 0.7%, 78% 0, 99.6% 0.8%, 100% 34%, 99.6% 57%, 100% 99.3%, 76% 100%, 45% 99.3%, 18% 100%, 0.4% 99%, 0 74%, 0.5% 47%, 0 14%);
+}
+.ym .speech > .strip {
+  position: absolute;
+  bottom: calc(100% - 0.67em); /* a name of two rows goes up, not over the words */
+  left: 1.2em;
+  max-width: 86%;
+  margin: 0;
+}
+.ym .speech > p {
+  margin: 0;
+}
+.ym .speech > .choices {
+  margin-top: 0.2em;
+}
+@media (max-width: 600px) {
+  .ym .speech {
+    padding: 0.95em 1.9em 0.6em 1em;
+  }
+}
+.ym .speech > * {
+  flex: none;
+}
+.ym .speech > .choices {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.ym .strip {
+  align-self: start;
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 0.1em 0.7em;
+  margin-bottom: 0.3em;
+  transform: rotate(-1deg);
+}
+.ym .narration {
+  color: #514e59;
+}
+.ym .next {
+  position: absolute;
+  bottom: 0.45em;
+  right: 0.7em;
+  color: var(--red);
+}
+/* sitting at the window: after a moment there is only the rain */
+.ym :is(.hud, .caption, .alerts) {
+  transition: opacity 0.7s;
+}
+/* sound captions stay: whoever has them on needs them at the window too */
+.ym.resting:not(:has(.shade:not([hidden]))) :is(.hud, .alerts) {
+  opacity: 0;
+}
+.ym:has(.speech:not([hidden])) .hud,
+.ym:has(.shade:not([hidden])) .hud {
+  visibility: hidden;
+}
+.ym .error {
+  top: 15%;
+  z-index: 3;
+  color: var(--red);
+}
+.ym .wipe {
+  position: absolute;
+  inset: 0 -12% 0 0;
+  background: #131e36;
+  clip-path: polygon(
+    0 0,
+    96% 0,
+    92% 6%,
+    99% 7%,
+    94% 9%,
+    97% 18%,
+    92% 23%,
+    99% 26%,
+    93% 27%,
+    96% 48%,
+    91% 55%,
+    100% 56%,
+    94% 58%,
+    97% 79%,
+    92% 84%,
+    98% 89%,
+    95% 100%,
+    0 100%
+  );
+}
+
+.ym:has(.shade:not([hidden])) :is(.alerts, .caption) {
+  visibility: hidden;
+}
+.ym .title:not(:has(.controls)) h1 {
+  padding-block: 0.42em;
+}
+.ym .title:not(:has(.controls)) h1:before {
+  display: block;
+  content: 'よなかマート';
+  font: 400 0.5em Sign;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  margin-bottom: 0.55em;
+}
+
+.ym .orders button:focus:hover {
+  background: var(--ink);
+}
+
+.ym .shade {
+  z-index: 2;
+}
+.ym .hud:before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  background: var(--cream);
+  border: 1px solid var(--ink);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* the title keeps the painting in view */
+.ym .shade:has(.title) {
+  background: linear-gradient(90deg, #111b3466, #111b3400 55%);
+}
+
+.ym .flash {
+  position: fixed;
+  inset: 0;
+  background: #fff8e4;
+  pointer-events: none;
+  animation: ym-flash 1.2s ease-out forwards;
+}
+@keyframes ym-flash {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.ym .flash.calm {
+  background: #fff8e455;
+}
+.ym .photo {
+  margin: 0.8em auto;
+  padding: 0.6em 0.6em 0.3em;
+  max-width: 34em;
+  background: #fffdf4;
+  border: 1px solid #d8c49a;
+  box-shadow: 0 0.2em 0.6em #3b2a1a44;
+  rotate: -1deg;
+}
+.ym .photo img {
+  display: block;
+  width: 100%;
+}
+.ym .photo figcaption {
+  padding: 0.4em;
+  text-align: center;
+  color: #6b5636;
+}
+.ym .fourteen strong {
+  display: inline-block;
+  width: 2em;
+  color: #a82a22;
+}
+
+/* the way out of a long page is always in sight: the middle scrolls between a head and a bar that keep their own height */
+.ym section.paper.framed {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ym .framed > .head,
+.ym .framed > .moreMark {
+  flex: none;
+}
+/* the heading may grow with the letters, but not until it pushes the page out of a low window */
+.ym .framed > .head h1 {
+  font-size: min(2.1em, 9vh);
+}
+.ym .framed > .foot:empty {
+  display: none;
+}
+.ym .framed > .body {
+  min-height: 0;
+  overflow: auto;
+  scroll-padding: 1.6em 0;
+  scrollbar-color: #835934 #edded0;
+}
+.ym .framed > .foot {
+  flex: none;
+  margin-top: 0.4em;
+  padding-top: 0.3em;
+  border-top: 2px solid #b98f54;
+}
+.ym .framed > .foot button {
+  text-align: center;
+}
+.ym .framed > .foot button:disabled {
+  padding-block: 0.1em;
+}
+.ym a.keep {
+  color: var(--red);
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  padding: 0.1em 0.15em;
+}
+.ym a.keep:hover,
+.ym a.keep:focus-visible {
+  color: var(--cream);
+  background: var(--red);
+}
+.ym .shade:has(.card) {
+  background: none;
+}
+/* behind the night card: the valley outside, one shop lit */
+.ym .wipe::after {
+  position: absolute;
+  inset: 0 10.7% 0 0;
+  content: '';
+  background: var(--falls, none) no-repeat 50% 100% / cover, url('./night.svg') no-repeat 50% 100% / cover;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.ym .wipe:is([data-weather='rain'], [data-weather='showers'], [data-weather='drizzle'], [data-weather='storm']) {
+  --falls: url('./rain.svg');
+}
+.ym .wipe[data-weather='snow'] {
+  --falls: url('./snow.svg');
+}
+.ym:has(.shade:not([hidden]) .card) .wipe::after {
+  opacity: 1;
+}
+
+.ym section button:disabled {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  font-style: italic;
+}
+
+.ym .bag span i {
+  font-style: normal;
+  opacity: 0.6;
+  font-size: 0.82em;
+  margin-right: 0.45em;
+}
+
+/* the few keys that are taught, and hints once asked for */
+.ym .tip {
+  font-size: 0.85em;
+}
+.ym .entries p strong {
+  color: var(--red);
+}
+
+/* Printed covers and the shop's night stamp. */
+.ym section.paper {
+  background-image: url('./fibres.svg'), linear-gradient(97deg, #edd09860, transparent 12% 87%, #c3945033);
+  border-block-color: #916039;
+  box-shadow: inset 0 0 0 2px #f7e5b7;
+}
+.ym .shade {
+  filter: drop-shadow(0 0.6em 1em #10162c50);
+}
+.ym .title:not(:has(.controls)) h1::after,
+.ym .card h1::after {
+  display: block;
+  content: '';
+  border: none;
+  padding: 0;
+  margin: 0.25em auto 0;
+  width: 100%;
+  height: min(4.5em, 14vh);
+  background: url('./shop.svg') no-repeat center / contain;
+  transform: none;
+}
+.ym .title:not(:has(.controls)) h1 {
+  font-size: 2.32em;
+  padding-bottom: 0.1em;
+  margin-bottom: 0.36em;
+}
+.ym .title:not(:has(.controls)) h1::before {
+  margin-bottom: 0.3em;
+  font-size: 0.4em;
+}
+.ym .menu:not(:has(.controls)) button,
+.ym .title:not(:has(.controls)) button {
+  padding-block: 0.46em;
+}
+.ym .card h2 {
+  margin: 0.45em 0 0.85em;
+  font-size: 1.45em;
+}
+.ym .card .first {
+  margin: 0.8em 0 0.2em;
+  text-align: center;
+}
+.ym .card .pair {
+  display: flex;
+  flex-direction: column;
+}
+/* what a caption looks like: as it will stand there, once they are on */
+.ym .card .example {
+  width: fit-content;
+  margin: 0.4em auto 0;
+  padding: 0.1em 0.7em;
+  color: #6d5c45;
+}
+.ym .card .example.on {
+  color: white;
+  background: var(--ink);
+}
+.ym .warning, .ym .location, .ym .keyHelp {
+  color: var(--red);
+}
+.ym .warning, .ym .keyHelp {
+  padding: 0.45em;
+}
+.ym .orders button:focus .location {
+  color: #ffda92;
+}
+.ym .orders svg {
+  grid-row: span 3;
+}
+.ym .orders button[aria-disabled='true']:not(:focus) strong:not(.stamp) {
+  background: #e9dcb8;
+  color: #664930;
+}
+.ym .orders button[aria-disabled='true'] {
+  cursor: default;
+}
+.ym .pages {
+  border-bottom: 1px solid #b98f54;
+  padding-bottom: 0.4em;
+  margin-bottom: 0.85em;
+  font-family: Sign;
+}
+.ym .entries > div {
+  min-width: 0;
+}
+.ym .entries h2:not(:first-child) {
+  margin-top: 0.68em;
+}
+.ym .entries button {
+  color: var(--red);
+  border-block: 1px solid #b98f54;
+  text-align: center;
+}
+.ym .album {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13em, 100%), 1fr));
+  gap: 1em;
+}
+.ym .album img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.4em;
+}
+.ym .album button, .ym .lastPage h2 {
+  text-align: center;
+}
+.ym .morning:has(.photo) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: 1.2em;
+  margin: 0.8em 0 1.2em;
+}
+.ym .morning .photo {
+  grid-area: 1 / 1 / 3;
+  margin: auto;
+  width: 100%;
+  font-size: 0.86em;
+}
+.ym .morning p {
+  align-self: end;
+}
+.ym .morning:has(.photo) h2 {
+  align-self: start;
+  text-align: left;
+  font-size: 1em;
+  padding-top: 0.5em;
+  border-top: 1px solid #caae79;
+}
+@media (max-width: 780px) {
+  .ym .morning:has(.photo) {
+    display: block;
+  }
+}
+.ym .fourteen {
+  columns: 2 17em;
+  column-gap: 2em;
+}
+.ym .fourteen p {
+  break-inside: avoid;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid #caae79;
+}
+.ym .controls button {
+  text-align: left;
+}
+.ym section:has(.controls) > .foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1em;
+}
+.ym .bag {
+  max-width: 96vw;
+  gap: 0.26em;
+  font-size: 0.8em;
+  align-items: stretch;
+}
+.ym .bag span {
+  padding: 0.26em 0.55em;
+  max-width: 22vw;
+  line-height: 1.26;
+}
+.ym .bag span i {
+  opacity: 1;
+  font: 400 0.9em Sign;
+  color: var(--red);
+  border-right: 1px solid currentColor;
+  padding-right: 0.42em;
+}
+.ym .bag .held {
+  transform: none;
+  border-color: #ffd792;
+}
+.ym .bag .held i {
+  color: #ffe5a7;
+}
+.ym .bag em {
+  margin-left: 0.6em;
+  padding-left: 0.6em;
+  border-left: 1px solid currentColor;
+  font-style: normal;
+}
+.ym:not(.keep) .bag:not(.out) .held {
+  max-width: none;
+  color: var(--ink);
+  background-color: var(--cream);
+  border-color: #c49559;
+}
+.ym .prompt, .ym .tip {
+  width: max-content;
+  text-align: center;
+  max-width: 91vw;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  border-bottom: 3px solid #af753d;
+  filter: drop-shadow(0 1px 3px #1624438c);
+}
+.ym .tip {
+  top: auto;
+  bottom: 4vh;
+}
+/* which key does what: in the corner, never over a face */
+.ym .tip:not(.job) {
+  top: auto;
+  bottom: 4vh;
+  left: 1.6vw;
+  transform: none;
+  max-width: 30vw;
+}
+/* the lesson in the corner steps aside for a moment rather than stand beside a note */
+.ym:has(.alerts > :not(.slip)) .tip:not(.job) {
+  visibility: hidden;
+}
+.ym .beside {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font-size: 0.85em;
+}
+.ym:has(:is(.speech, .shade):not([hidden])) .beside {
+  visibility: hidden;
+}
+.ym .inkRing {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  width: 3.2em;
+  height: 2.9em;
+  border: 0.15em solid #ffdc8a;
+  border-radius: 48% 52% 45% 55%;
+  box-shadow: 0 0 0 2px #322739, inset 0 0 0 2px #322739;
+}
+.ym section:has(.controls) {
+  padding-block: 0.5em;
+}
+.ym section:has(.controls) :is(h1, h2, .controls) {
+  margin-bottom: 0.26em;
+}
+.ym section:has(.controls) .keyHelp {
+  padding-block: 0.15em;
+}
+.ym section:has(.controls) button {
+  padding-block: 0.07em;
+}
+.ym .hud:has(.tip.job:not(:empty)) .bag {
+  visibility: hidden;
+}
+
+/* a dark rim, so the dot shows on pale glass */
+.ym .hud:before {
+  box-shadow: 0 0 0 1.5px #10162c;
+  transition: opacity 0.25s;
+}
+.ym.someone:not(.bigdot) .hud:before {
+  opacity: 0.3;
+}
+.ym.bigdot .hud:before {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 2.5px #10162c;
+}
+/* the open order, pinned at the edge: never over the thing one aims at */
+.ym .pinned {
+  left: 2vw;
+  top: 15vh;
+  width: max-content;
+  max-width: min(22em, 40vw);
+  padding-inline: 0.6em;
+  font-size: 0.8em;
+  line-height: 1.3;
+  border-top: 4px solid var(--red);
+}
+.ym .pinned strong {
+  display: block;
+  color: var(--red);
+  font: 400 1em Sign;
+}
+/* the evening a guest is thinking of, in one dim ink: beside the order, and larger in the scroll */
+.ym .moment {
+  display: block;
+  width: 4.4em;
+  opacity: 0.68;
+}
+.ym .moment path {
+  fill: var(--ink);
+}
+.ym .moment .wash {
+  opacity: 0.22;
+}
+.ym .pinned.drawn {
+  padding-block: 0.3em;
+  min-height: 5.2em;
+}
+.ym .pinned .moment {
+  float: right;
+  margin-left: 0.5em;
+}
+/* a short order still leaves room for the name beside the drawing */
+.ym .pinned.drawn strong {
+  padding-right: 4.9em;
+}
+/* from 125% on the order is as large as speech, and the drawing keeps its size beside it */
+.ym[data-easy] .pinned {
+  font-size: 1em;
+}
+/* a long order: a wider note, then smaller letters, once and for as long as it is open */
+.ym .pinned.wide {
+  max-width: min(29em, 47vw);
+}
+.ym .pinned.wider {
+  max-width: 47vw;
+}
+.ym[data-easy] .pinned.small {
+  font-size: 0.82em;
+}
+.ym[data-easy] .pinned .moment {
+  width: 3.6em;
+}
+.ym[data-easy] .pinned.drawn {
+  min-height: 4.2em;
+}
+.ym[data-easy] .pinned.drawn strong {
+  padding-right: 4.1em;
+}
+.ym .journal .moment {
+  width: 7em;
+  margin-block: 0.2em 0.5em;
+}
+.ym .tip:not(.job) {
+  bottom: calc(2vh + var(--bag, 0px) + 0.6em);
+}
+/* which way to turn */
+.ym .point {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 400 1.4em Sign;
+  border: 0.15em solid var(--ink);
+}
+.ym .point[data-side='left'] {
+  left: 2vw;
+  transform: translateY(-50%);
+}
+.ym .point[data-side='right'] {
+  left: auto;
+  right: 2vw;
+  transform: translateY(-50%);
+}
+.ym .point[data-side='up'] {
+  top: 5vh;
+}
+.ym .point[data-side='down'] {
+  top: 80%;
+}
+/* the count and the hint side by side, so that more of the jobs stay in sight */
+.ym section.prep > .foot {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 0 1em;
+  align-items: center;
+}
+/* a slip of paper, not a form: a drawing before each job, and a pencil ring round the ones that are chosen */
+.ym section.prep > .foot .by {
+  order: -1;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 0 1.4em;
+  border: 0;
+}
+.ym .prep [aria-pressed] {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2em 1fr;
+  gap: 0 0.8em;
+  align-items: center;
+  border: 0;
+}
+.ym .prep [aria-pressed]:before {
+  content: none;
+}
+.ym .prep [aria-pressed] svg {
+  grid-row: span 2;
+  width: 2em;
+  overflow: visible;
+  fill: none;
+  stroke: #6d5138;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ym .prep [aria-pressed] small {
+  grid-column: 2;
+}
+.ym .prep [aria-pressed]:nth-child(even) svg {
+  rotate: -4deg;
+}
+.ym .prep .by span {
+  position: relative;
+  padding: 0 0.8em;
+}
+.ym .prep .by span:not(.on) {
+  color: #715944;
+}
+.ym .prep .by .on:after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -0.12em;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23a82a22' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M46 7C130 1 300 2 364 9C402 15 401 45 362 52C290 59 110 59 38 53C-2 47 0 16 34 9C80 3 170 2 226 5'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+.ym .prep .ring {
+  visibility: hidden;
+  stroke: var(--red);
+  stroke-width: 3.4;
+  stroke-dasharray: 1;
+}
+.ym .prep [aria-pressed='true'] .ring {
+  visibility: inherit;
+  animation: ym-ring 0.35s ease-out both;
+}
+.ym .prep .still .ring {
+  animation: none;
+}
+@keyframes ym-ring {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+/* where the keys are: the paper a shade darker, so the pencil stays to be seen */
+.ym .prep button:focus:enabled {
+  background: #e2c994;
+  color: var(--ink);
+  outline: 2px solid #7c4a2c;
+}
+/* more below, or above: the edge fades out softly, and a brush mark points on */
+.ym :is(.body, .choices).more {
+  mask-image: linear-gradient(#000 calc(100% - 1.8em), transparent);
+}
+.ym :is(.body, .choices).less {
+  mask-image: linear-gradient(transparent, #000 1.4em);
+}
+.ym :is(.body, .choices).more.less {
+  mask-image: linear-gradient(transparent, #000 1.4em calc(100% - 1.8em), transparent);
+}
+/* the answers have little room: their edges fade over less of it */
+.ym .choices.more {
+  mask-image: linear-gradient(#000 calc(100% - 0.7em), transparent);
+}
+.ym .choices.less {
+  mask-image: linear-gradient(transparent, #000 0.5em);
+}
+.ym .choices.more.less {
+  mask-image: linear-gradient(transparent, #000 0.5em calc(100% - 0.7em), transparent);
+}
+.ym .moreMark {
+  position: relative;
+  height: 0;
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ym .moreMark.on {
+  visibility: inherit;
+}
+.ym .moreMark span {
+  position: absolute;
+  right: 0.3em;
+  bottom: 0.1em;
+  padding: 0.2em 0.8em 0.25em;
+  font: 400 0.8em/1 Sign;
+  color: var(--red);
+  background: #fff6dc;
+  border: 1px solid #b98f54;
+  border-radius: 0.3em;
+}
+.ym .moreMark span::before {
+  content: 'more';
+}
+.ym .moreMark svg {
+  display: block;
+  width: 1.9em;
+  margin: 0.1em auto 0;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ym .motion {
+  margin-bottom: 0.6em;
+}
+.ym .pinned span {
+  display: block;
+}
+/* what the thing in your hand says, over the pockets, clear of the lesson in the other corner */
+.ym .reading {
+  bottom: calc(2vh + var(--bag, 0px) + 0.6em);
+  right: 2vw;
+  max-width: min(46vw, 24em);
+  font-size: 0.85em;
+  text-align: center;
+}
+/* five jobs have to be seen together, also with large text in a low window */
+@media (max-height: 760px) {
+  .ym section.prep {
+    padding-block: 0.3em 0.4em;
+  }
+  .ym .prep h1 {
+    font-size: 1.4em;
+    margin-bottom: 0.1em;
+    padding-bottom: 0;
+  }
+  .ym .prep button {
+    padding-block: 0.12em;
+    line-height: 1.3;
+  }
+  .ym .prep > .foot {
+    margin-top: 0.15em;
+    padding-top: 0.1em;
+  }
+}
+
+/* at the largest letters the scroll is one long column over nearly the whole height, not two short ones side by side */
+.ym[data-large] section.scroll {
+  max-height: 97vh;
+  padding-block: 0.5em;
+}
+.ym[data-large] section.scroll h1 {
+  font-size: 1.5em;
+}
+.ym[data-large] .entries {
+  grid-template-columns: 1fr;
+}
+.ym[data-large] .entries > div {
+  padding-inline: 0;
+  border: 0;
+}
+
+/* at 175 and 200 everything stands in one column */
+.ym[data-huge] :is(.controls, .orders, .entries, section:has(.controls) > .foot) {
+  display: block;
+}
+.ym[data-huge] .entries > div {
+  padding-inline: 0;
+  border: 0;
+}
+.ym[data-huge] .fourteen {
+  columns: 1;
+}
+.ym[data-huge] .morning:has(.photo) {
+  display: block;
+}
+.ym[data-huge] .morning .photo {
+  width: 96%;
+  margin: 0.8em auto;
+}
+.ym[data-huge] section.paper {
+  padding-inline: 1em;
+}
+.ym[data-huge] .speech {
+  width: 94vw;
+  padding: 0.9em 1.9em 0.4em 1em;
+}
+.ym[data-huge] .speech button {
+  padding-block: 0.12em;
+  line-height: 1.3;
+}
+/* large letters in a low window: the paper's margins and the drawings give way, never the words */
+@media (max-height: 760px) {
+  .ym[data-large] section.paper {
+    padding-block: 0.4em 0.5em;
+    max-height: 97vh;
+  }
+  .ym[data-huge] :is(.title, .card) h1::after {
+    display: none;
+  }
+  .ym[data-large] .title h1:before {
+    margin-bottom: 0;
+  }
+  .ym .card:has(.pair) h1::after {
+    height: 8vh;
+  }
+  .ym .card:has(.pair) h2 {
+    margin-block: 0.2em 0.35em;
+  }
+  .ym .card .first {
+    margin-top: 0.4em;
+  }
+}
+
+/* the three jobs before opening, under the money, out of the way of the hands */
+.ym .slip {
+  box-sizing: border-box;
+  width: 11em;
+  max-width: 34vw;
+  margin-left: auto;
+  font-size: 0.75em;
+  line-height: 1.3;
+  text-align: left;
+  border-top: 4px solid var(--red);
+}
+.ym .slip .job {
+  position: relative;
+  padding: 0.12em 0 0.12em 0.9em;
+}
+.ym .slip .now {
+  font-weight: bold;
+}
+.ym .slip .now::before {
+  content: '';
+  position: absolute;
+  left: 0.05em;
+  top: 0.55em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 55% 45% 50% 40%;
+  background: var(--red);
+}
+.ym .slip span {
+  position: relative;
+  display: inline-block;
+}
+.ym .slip .done span {
+  color: #6d5c45;
+}
+/* one stroke of a wet brush, thick where it lands */
+.ym .slip .done span::after {
+  content: '';
+  position: absolute;
+  left: -0.25em;
+  right: -0.3em;
+  top: 0.42em;
+  height: 0.55em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath fill='%23a82a22' d='M1 7C2 3 6 3 10 4C35 6 62 3 99 4.5L92 6L97 6.8C66 6.5 40 9.5 9 9C4 9.5 1 9 1 7Z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  animation: ym-stroke 0.35s ease-out both;
+}
+.ym .slip.still span::after {
+  animation: none;
+}
+@keyframes ym-stroke {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+.ym .slip small {
+  display: block;
+  font-size: 0.92em;
+}
+/* with the largest letters the money stands lower than the toasts begin */
+.ym .alerts:has(.slip) {
+  top: max(13%, calc(3vh + 2.5em));
+}
+
+/* the end of a night: the page as it was painted, your line under it, and what else you saw beside it */
+.ym .nightPage > .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.2em;
+  margin-bottom: 0.7em;
+  border-bottom: 2px solid #a87a51;
+}
+.ym .nightPage > .head :is(h1, h2) {
+  margin: 0;
+  border: 0;
+}
+.ym .nightPage > .body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0.5em 1.4em;
+}
+.ym .nightPage > .body:not(:has(.painted)),
+.ym .nightPage > .body:not(:has(.said)) {
+  display: block;
+}
+.ym .painted {
+  margin: 0;
+}
+.ym .body:not(:has(.said)) > .painted {
+  width: min(100%, 84vh);
+  margin-inline: auto;
+  text-align: center;
+}
+.ym .painted canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d8c49a;
+  box-shadow: 0 0.15em 0.5em #3b2a1a44;
+}
+.ym .nightPage .mine {
+  font: 400 1.05em/1.3 Brush;
+  color: var(--red);
+}
+.ym .painted .mine {
+  padding: 0.55em 0.3em 0;
+}
+.ym .said {
+  align-self: center;
+}
+.ym .nightPage .faces {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.ym .nightPage > .foot {
+  display: flex;
+  gap: 0.8em;
+}
+.ym .nightPage > .foot .quiet:not(:focus) {
+  color: #6d5c45;
+}
+.ym .nightPage > .foot button:not(.quiet) {
+  flex: 1;
+}
+.ym .nightPage > .foot .quiet {
+  width: auto;
+  max-width: 64%;
+  font-size: 0.9em;
+}
+/* in a low window the paper's margins give way, so that the page still lies there whole */
+@media (max-height: 760px) {
+  .ym section.nightPage {
+    max-height: 97vh;
+    padding-block: 0.6em 0.7em;
+  }
+  .ym .nightPage > .head {
+    margin-bottom: 0.45em;
+  }
+  .ym .nightPage > .head h1 {
+    font-size: 1.7em;
+  }
+  .ym .nightPage > .body {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 0.25em 1.2em;
+  }
+  .ym .said p {
+    margin-bottom: 0.3em;
+    line-height: 1.35;
+  }
+}
+.ym[data-large] .nightPage > .head,
+.ym[data-large] .nightPage > .body,
+.ym[data-large] .nightPage > .foot {
+  display: block;
+}
+.ym[data-large] .nightPage .painted {
+  margin-bottom: 0.6em;
+}
+/* the first mornings: one or two things of the list, as they are drawn there, and what the clerk thinks of it */
+.ym .nightPage > .foot .room {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding-block: 0.1em;
+}
+.ym .room svg {
+  flex: none;
+  width: 2.3em;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-5deg);
+}
+.ym .room:focus svg {
+  stroke: #f9cb84;
+}
+.ym .room span {
+  font: 400 1.05em/1.2 Brush;
+  text-align: left;
+}
+.ym .room:not(:focus) span {
+  color: var(--red);
+}
+.ym .room small {
+  font: 400 0.72em/1.2 Sign;
+  color: #6d5c45;
+}
+.ym .room:focus small {
+  color: inherit;
+}
+.ym[data-large] .nightPage > .foot .quiet {
+  width: 100%;
+  max-width: none;
+}
+/* what the till cannot pay for yet: the price in faded ink */
+.ym .orders button[aria-disabled='true']:not(:focus) strong:not(.stamp) {
+  background: none;
+  color: #7d6a50;
+  font-weight: 400;
+}
+
+/* the buttons of a controller, drawn with the pen the rest is written with */
+.ym kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 0.3em;
+  border: 0.12em solid var(--ink);
+  border-radius: 52% 48% 50% 50% / 48% 52% 47% 53%;
+  background: #fffaf0;
+  font: 700 0.86em/1.3 Maru, sans-serif;
+  text-align: center;
+  vertical-align: 0.06em;
+  transform: rotate(-3deg);
+}
+.ym kbd.shoulder {
+  border-radius: 0.65em 0.55em 0.3em 0.25em;
+  transform: none;
+}
+/* nobody sees the mouse pointer now, so it lights no row either */
+.ym.pad :is(.shade, .speech) {
+  pointer-events: none;
+}
+/* a number is a key: a controller has none */
+.ym.pad .bag i {
+  display: none;
+}
+/* the last clerk's hand: brush pen, and it leans hard to the left */
+.ym .clerkhand {
+  font-family: Brush;
+  font-size: 1.16em;
+  line-height: 1.32;
+  color: #3f3a5c;
+}
+.ym .hints p {
+  margin: 0.5em 0 0.5em 1.1em;
+  transform: skewX(9deg) rotate(-1.1deg);
+  transform-origin: 0 50%;
+}
+.ym .hints p:nth-child(even) {
+  margin-left: 1.6em;
+  transform: skewX(10deg) rotate(0.5deg);
+}
+/* a pencil stroke down the margin beside what is written there */
+.ym .hints:not(:empty) {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 200' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23a82a22' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M6 3C3 40 8 70 5 104C3 140 7 168 4 197'/%3E%3C/svg%3E") no-repeat 0 50% / 0.6em 100%;
+}
+.ym .entries button.margin {
+  width: auto;
+  margin-left: 0.5em;
+  border: 0;
+  text-align: left;
+  color: #6b3a2a;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%236b3a2a' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M3 5C50 2 90 7 130 4S180 5 197 3'/%3E%3C/svg%3E") no-repeat 50% 92% / calc(100% - 1.2em) 0.35em;
+}
+.ym .entries button.margin:focus:enabled {
+  color: var(--ink);
+  background-color: #e2c994;
+  outline: 2px solid #7c4a2c;
+}
+/* "Before opening" is the slip that lay by the steamed buns: torn at the foot, the lines of a pad, and nothing round a job but the pencil */
+.ym .prep .clerkhand {
+  display: inline-block;
+  transform: skewX(8deg);
+  font-size: 1.05em;
+}
+.ym .prep [aria-pressed] {
+  border-bottom: 1px dashed #c8a66a99;
+}
+/* plain headings: no brush letters anywhere, for whoever has to work them out */
+.ym.plain,
+.ym.plain *,
+.ym.plain *::before,
+.ym.plain *::after {
+  font-family: Maru, sans-serif !important;
+}
+.ym.plain .clerkhand {
+  transform: none !important;
+  font-size: 1em;
+  color: inherit;
+}

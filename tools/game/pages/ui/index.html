@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>body{background:#374957;margin:0}body:before{content:'';position:absolute;inset:0 50% 0 0;background:#f8eaca}</style>
+<script type="module">
+import {createUi,defaultSettings} from '/src/game/ui/index.ts'
+import {fresh} from '/src/game/story/engine.ts'
+import {saves} from '/src/game/save.ts'
+const settings={...defaultSettings,textSize:Number(location.search.slice(1)),captions:true}
+const ui=createUi({settings,changed(v){Object.assign(settings,v);saves.storeSettings(v)},sound(){}})
+const s=fresh(3)
+Object.assign(s,{bag:['oden_mochi','oden_kombu','needle_kit','mended_clock','onigiri_salmon','scarf','mask_paper','cloth_crane'],held:3,rooms:['garden','lost'],yen:700,notes:[{night:3,id:'wind',kind:'saw',text:'The wind took the hats off the old statues by the bridge.'},{night:3,id:'coat',kind:'clerk',text:'Yellow raincoat. Third night. Never buys anything.'}]})
+Object.assign(window,{ui,s,saves,fresh,settings})
+</script>

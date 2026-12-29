@@ -1,0 +1,66 @@
+/* the names at the end: slips of paper on the road, under the feet of the front row */
+.ym .credits {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: default;
+}
+.ym .credits > div {
+  position: absolute;
+  inset: auto 2vw 2.6vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.2em;
+}
+.ym .credits .paper {
+  flex: 0 1 auto;
+  max-width: 25em;
+  padding: 0.5em 1.4em 0.6em;
+  text-align: center;
+  text-wrap: balance;
+  animation: ym-credit 0.7s ease-out backwards;
+}
+.ym .credits .paper + .paper {
+  animation-delay: 0.25s;
+}
+.ym .credits h2 {
+  margin: 0 0 0.1em;
+  font: 400 1.55em/1.2 Brush;
+  color: var(--ink);
+}
+.ym .credits p {
+  margin: 0;
+}
+.ym .credits .shop {
+  padding: 0.35em 1.6em 0.45em;
+}
+.ym .credits .shop h2 {
+  margin: 0;
+  font-size: 2.6em;
+}
+.ym .credits .gone {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+@keyframes ym-credit {
+  from {
+    opacity: 0;
+    translate: 0 0.9em;
+  }
+}
+.ym .credits.still .paper {
+  animation-name: ym-credit-still;
+}
+@keyframes ym-credit-still {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .ym .credits > div {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+  }
+}

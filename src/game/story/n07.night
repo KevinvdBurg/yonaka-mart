@@ -1,0 +1,198 @@
+== n7 Festival
+weather clear
+mood dusk
+clerk festival: Festival tonight. It should have been in August. They'll come as themselves, and people will compliment the costumes.
+call n7_post
+if line6
+  _: In crayon, under yours: "[line6=steps?Not when I stop.][line6=sorry?I never do.][line6=mother?The sour ones. Horrible.]"
+go shop: The sign on the shop door still says closed.
+< tanuki fade
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+>> crane stand2
+crane: I counted the till. It was right. I counted it again, and it was still right. Is that usual?
+me: No.
+< crane seat
+> granny
+granny: Festival! [granny_feet=towel?I've still got your towel round my toes, for luck.][granny_feet=blanket?My toes are ready. They've had your blanket on since the snow.]
+want granny: First, my husband's loose knot. I can't dance on an empty stomach.
+  scroll The one my husband used to tie, nice and loose. I can't dance on an empty stomach.
+  hint She told you what he was terrible at, the night of the umbrellas.
+  hint It's tied by hand, and it's in the oden pot.
+  hint Oden with knotted kombu.
+  + oden_kombu
+    granny: [quality=2?Look at that. He'd have said he meant it to come undone.][quality=1?There he is. Come on, then, you.][quality=0?It's come undone already. He'd be so pleased.]
+  ~ seeds
+    take seeds
+    set seeds_to=granny
+    granny: Seeds? At my age? I'll have to stay alive till spring, then. What a nuisance.
+  ~ oden_*
+    granny: That's somebody else's husband.
+  ~ *
+    granny: He never tied that.
+want granny: Now something that takes ten years off. It's for the dancing.
+  scroll Something that takes ten years off. It's for the dancing.
+  hint A dancer can wave a thing about, or hide an age behind it.
+  hint Look on the shelf with the combs and tape.
+  hint A paper fan or a mask. A little bell would do too.
+  + fan_paper
+    granny: There. Sixty-nine.
+  + mask_paper
+    granny: There. From the nose up, I'm forty.
+  + bell
+    granny: They'll hear me coming. Good. Gives them time.
+  ~ seeds
+    take seeds
+    set seeds_to=granny
+    granny: Seeds? At my age? I'll have to stay alive till spring, then. What a nuisance.
+  ~ *
+    granny: I can't dance with that. I could dance round it.
+granny: And you, in the corner? You've the legs for it.
+crane: Sorry. I'd only be in the way.
+granny: So am I, every year. I'll keep you a place.
+< granny
+orders 0
+> tanuki
+if tanuki_hired
+  tanuki: Boss. I've put up a stall outside. Real wood. Real coins. Sit down before I tell you how many.
+else
+  tanuki: Partner! I've put up a stall outside. We're fifty-fifty. I've already spent my fifty.
+ask tanuki: What are we selling? I need to paint the sign.
+  - "Oden. Do one thing well."
+    set stall=oden
+    tanuki: Solid. Traditional. I'll write "WORLD FAMOUS".
+  - "Dango. People like a stick."
+    set stall=dango
+    tanuki: They do! They really do like a stick.
+  - "Whatever they can't find anywhere else."
+    set stall=odd
+    tanuki: ...I've waited my whole life for someone to say that.
+tanuki: Hang your sign up and come outside. I'm not to be left alone with the money.
+< tanuki
+look backsoon
+use backsoon: Hang the sign | The tanuki has a stall outside. Hang the sign and go out to it.
+phase two
+fx two
+mood two
+show stall
+go street: The stall is right outside the front door.
+>> tanuki stall
+_: Half the queue is in costume. The other half isn't.
+> kitsune stand2
+kitsune: Good evening. I was told there would be food. I see there is also a tanuki.
+ask tanuki: Tell her I'm not here.
+  - "He's not here."
+    set tk=cover
+    kitsune: What a shame. I had brought back his hat. He dropped it in 1911.
+  - "He's right here."
+    set tk=expose
+    tanuki: Traitor. Good EVENING, madam.
+    kitsune: You have got thinner.
+    tanuki: ...Have I?
+  - "He made the stall. All of it."
+    set tk=credit
+    kitsune: ...Did he.
+    tanuki: The sign's meant to be crooked.
+saw tanuki_fear: The tanuki hid from the fox lady behind his own sign.
+want kitsune: I have not eaten. I will have whatever he is proudest of.
+  scroll I have not eaten. I will have whatever the tanuki is proudest of.
+  hint The tanuki asked you what to sell. Food from that stall will please.
+  hint The oden pot or the cold case would be a safe choice.
+  hint Oden or dango.
+  + oden_mochi
+    set fox_tofu
+    kitsune: [quality=2?...Fried tofu. Tied like a present. You remembered.][quality=1?...Fried tofu. You remembered.][quality=0?...Fried tofu. The knot has gone, and I do not care. You remembered.]
+    tanuki: Did I? I did! I REMEMBERED!
+  + oden_* dango
+    set fox_hm
+    kitsune: [quality=2?Hm. ...Hm!][quality=1?Hm! ...Hm.][quality=0?Hm? ...Hm.]
+    tanuki: What does "hm" mean? What does the second "hm" mean?
+  + mask_paper
+    kitsune: How thoughtful. He has been eating garlic.
+  ~ *
+    kitsune: He is not proud of that.
+< kitsune
+> noppera stand2
+if gesture=circle
+  _: He waves to you first. Then he waves to everybody in the queue.
+else
+  _: He waves to everybody in the queue.
+< noppera
+> yamabiko stand2
+tanuki: That's Yamabiko, off the mountain. Don't shout. You'll never hear the end of it.
+yamabiko: ...Small shop. ...small shop...
+want yamabiko: ...Something that isn't cold. ...isn't cold...
+  hint It's a long, chilly walk down a mountain at night.
+  hint Try anything that steams, or something to wrap up in.
+  hint Oden, a steamed bun, tea or a blanket.
+  + oden_* nikuman tea_cup coffee_cup bento_hot
+    yamabiko: [quality=2?...Oh! ...oh! ...oh!][quality=1?...Oh. ...oh...][quality=0?...Oops. ...oops...]
+  + blanket
+    yamabiko: ...Small blanket. ...small blanket...
+  ~ *
+    yamabiko: ...Cold. ...cold...
+yamabiko: ...That scroll. The last one had that. Came up with soup. ...with soup...
+saw scroll_known: Yamabiko has seen the scroll before. "The last one had that. Came up with soup."
+< yamabiko
+phase break
+mood tender
+ask _: It's four o'clock, and nobody wants to go home.
+  - Dance
+    set fest=dance
+    >> kasa counter
+    look kasa
+    _: The umbrella is better at it than you. It only has the one leg to think about.
+  - Stand about with the tanuki
+    set fest=kerb
+    tanuki: I used to stand here with the last one. They were better at not talking than you.
+    tanuki: ...No, you're all right.
+  - Fetch the coworker
+    set fest=crane
+    >> crane counter
+    look crane
+    crane: I was only going to look from the door.
+    me: It's your break too.
+    set crane_kind
+go shop: The shop is right behind the stall.
+use till: Count the money | The stall's money is in the till.
+yen 400
+phase dawn
+mood dawn
+hide stall
+unlock workshop
+sfx unfold
+_: The tanuki has put his stall on the roof. The sign says MENDING. PAY WHAT YOU REMEMBER.
+if map_two
+  _: The last piece of the map is on the workbench. Put together, it's a clearing on the hill, with two stools drawn in.
+  set map_whole
+saw met: The regulars had never been introduced. They walked home from the stall together.
+show parade
+_: The big green one goes by holding its stomach. It had what was left on the stall.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - The tanuki can't be left alone with the money
+    set line7=money
+    saw mine_7: The tanuki can't be left alone with the money.
+  - The fox lady said "hm", and then she said it again {fox_hm}
+    set line7=hm
+    saw mine_7: The fox lady said "hm", and then she said it again.
+  - The tanuki remembered the fried tofu, or he says he did {fox_tofu}
+    set line7=tofu
+    saw mine_7: The tanuki remembered the fried tofu, or he says he did.
+  - The fox lady says the tanuki has been eating garlic {!fox_hm&!fox_tofu}
+    set line7=garlic
+    saw mine_7: The fox lady says the tanuki has been eating garlic.
+  - Yamabiko says everything twice
+    set line7=echo
+    saw mine_7: Yamabiko says everything twice.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+== n7_post
+go street: Somebody is hammering in the street.
+>> tanuki post
+tanuki: [tanuki_hired?Boss:Partner]! I can hold it or I can hit it. Not both.
+use post: Hold the pole | The tanuki has both hands on the hammer.
+tanuki: That was my THUMB. It's all right. I've got another.
+tanuki: Oh, and this is yours. It was keeping the rain off my nails.
+use desk: Read tonight's page | The tanuki has put it down on the crate, with the nails.

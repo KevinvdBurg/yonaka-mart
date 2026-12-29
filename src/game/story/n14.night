@@ -1,0 +1,344 @@
+== n14 The Parade
+weather rain
+mood dusk
+_: Rain on the roof, the same as the first night.
+look mirror
+use mirror: Look in the mirror | The mirror is by the hook.
+if !has:scarf
+  _: You'd forgotten you weren't wearing a scarf.
+else
+  _: There's still a dropped stitch in the scarf. You never did fix it.
+look desk
+use desk: Read the scroll on the desk | Tonight's page is on the desk, under the window. Start at the beginning.
+_: The first note Haru left you. "Yellow raincoat. Third night. Never buys anything."
+go shop: The shop is downstairs.
+prep
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+if line1=egg
+  >> clerk stockroom
+else
+  >> clerk bench
+> office
+if line1=egg
+  _: Haru has got up behind the counter again, with the scroll.
+  clerk: Evening. Is it Tuesday? It says Tuesdays here.
+  office: It can be.
+  >> clerk bench
+office: [line3=postbox?Evening. I've said it to the postbox, too. You'd written it down, so I felt I should.:Evening. And a good new year, in case I forget to say it.]
+office: I've brought some people. [line8=nine?My daughter's one of them. We're on eleven minutes.:Thirty-two floors of them. I told them about the egg.]
+want office: You know what I want.
+  sketch glass
+  scroll You know what I want. The same as every Tuesday.
+  hint He's ordered it since your first night.
+  hint It's in the oden pot, brown all the way in. It rolls.
+  hint Oden with egg. He always reaches for the mustard.
+  beside mustard
+    office: I was about to say.
+  + oden_egg
+    office: [quality=2?Every time. And every time it's better than I'd told them.][quality=1?Every time.][quality=0?You've broken it. I've waited two weeks to see you do that.]
+    if egg_cab=dash
+      office: The driver still calls that bit of the dashboard the egg cup.
+  ~ *
+    office: Ha. No. The round one. Go on.
+sfx slurp
+if office_gift
+  want office: And one for whoever's behind me. Something warm. Nothing that drips, I always think. I couldn't tell you why.
+    scroll Something warm, for whoever's behind me. Nothing that drips, I always think. I couldn't tell you why.
+    hint He's paid for this one since the third night, and never turned round.
+    hint You've met them. Paper, with a flame in it.
+    hint Warm and dry. A steamed bun, a rice ball or dango.
+    + nikuman onigiri_* pan_melon dango bento_hot
+      office: [quality=2?Not a drop on it. That looks right. I don't know why it does.][quality=1?That looks right. I don't know why it does.][quality=0?It's leaning. That looks right, too. I don't know why it does.]
+    ~ oden_* coffee_cup tea_cup
+      office: It'd drip on... Well. On whoever it is.
+    ~ *
+      office: Something warm, I'd have said. There's always a draught at my back.
+  if beside:mustard
+    lay mustard
+    office: And the mustard. ...No, I've got it.
+  >> lanternghost stand2
+  look lanternghost
+  _: For once, he looks round. A paper lantern looks back at him, horrified.
+  office: ...Oh. It's you. Have you eaten?
+  < lanternghost fade
+  set lantern_met
+if beside:mustard
+  lay mustard
+  office: And the mustard. ...No, I've got it.
+< office
+> inspector
+>> clerk counter2
+inspector: The hearing was this morning.[line12=resign? I've taken my resignation back. It's very hard to un-file.]
+if plan=tanuki
+  inspector: Somebody had sold tickets. It was standing room only.
+if plan=kitsune
+  inspector: A lady in a kimono spoke for four minutes. The board would like to know if she's single.
+if plan=office
+  inspector: A man in a wet coat stood up and said "Item one, soup." Nobody could find a reason to interrupt him.
+if insp_fed
+  inspector: I told them you gave me dinner before question two. They want that put in the rules.
+if insp_soft&!insp_fed
+  inspector: Somebody had written "a light somebody left on" in the margin. It was me. In pen.
+inspector: They'll hand the shop over, if Haru signs, and if there's somebody to hand it to.
+clerk: Where? Here? ...There. I'm out of practice.
+ask inspector: I need one name for the last line. The new owner. By morning, please.
+  - "Let me finish the shift first."
+    inspector: ...Naturally.
+if receipt
+  _: You print her a receipt without asking. It's for nothing, and it has the date on it.
+  inspector: ...I'm keeping that one.
+< inspector seat
+if f_haru=name
+  clerk: You can say it again now. If you like.
+  me: Haru.
+  clerk: ...I'm just going to look at the fridge for a minute.
+if fed_clerk
+  clerk: Somebody gave me dinner on my first night. I never took the bowl back. ...Oh. It was you.
+>> clerk bench
+call m_boots
+orders 0
+phase two
+fx two
+mood finale
+orders 1
+if line1=coat
+  >> clerk stockroom
+> child
+if line1=coat
+  clerk: You're wet. It says here you're always dry.
+  child: I wanted to see.
+  >> clerk bench
+else
+  child: It's raining.
+if six
+  child: He's not cold. He says to say.
+  want child: Can I buy something? I never bought anything.
+    hint Haru's first note said this one never buys anything.
+    hint Which thing doesn't matter, only that it's yours to sell.
+    hint Give the child anything from the shop.
+    + *
+      _: The child counts six pebbles onto the counter. They're warm.
+      _: You find Haru's note in the scroll, and write "Once" underneath.
+    ~ *
+      child: That's yours. I want something that's for sale.
+  if seeds_to=statues
+    child: The littlest one has a leaf. He's told everybody.
+else
+  want child: He's still a bit cold.
+    scroll The littlest one is still a bit cold.
+    hint It's the littlest statue, down by the water.
+    hint Something for his head or neck, or to wrap him in.
+    hint A hat or a towel. A blanket or your scarf would do.
+    + scarf hat_knit towel blanket
+      set six
+      child: ...There.
+    ~ gloves
+      child: He has no hands.
+    ~ *
+      child: On his head?
+< child
+if line1=leaf|line1=coin|line1=north
+  >> clerk stockroom
+> tanuki
+if line1=leaf
+  clerk: It says here you looked surprised, when somebody took your leaves.
+  tanuki: I STILL AM.
+if line1=coin
+  clerk: It says here that you have one real coin.
+  tanuki: HAD. Past tense. Look at me now.
+if line1=north
+  clerk: Which way's north?
+  _: The tanuki points at his own feet.
+if line1=leaf|line1=coin|line1=north
+  >> clerk bench
+if tanuki=refuse
+  tanuki: I've been paid. PAID. Look. I'm never spending it. What does it buy?
+else
+  tanuki: Tonight I'm paying for everybody. With money. I've checked, and it's definitely money.
+if hide_tanuki=staff
+  tanuki: I've still got the apron, you know. It says STAFF. I underlined it.
+if hide_tanuki=statue
+  tanuki: I can still do the statue. Want to see the statue? ...That was it.
+if hide_tanuki=mascot
+  tanuki: I've had new leaflets done. Proper paper, this time. Mostly.
+ask tanuki: Be honest. Am I a good customer?
+  - "The worst. Come back tomorrow."
+    tanuki: TOMORROW! Did you hear that? Tomorrow!
+  - "You're not a customer. You practically live here."
+    _: He opens his mouth, and nothing comes out.
+if fest=kerb
+  tanuki: Come and stand about with me, after. I won't talk. I'll talk a bit.
+else
+  if stall=oden
+    tanuki: The sign's still up, by the way. WORLD FAMOUS. A man came from the next town.
+  if stall=dango
+    tanuki: I've still got two hundred dango sticks. No dango. If you hear of anyone.
+  if stall=odd
+    tanuki: I'm doing the stall again. Things you can't get anywhere else. I've sold my hat twice.
+>> tanuki far
+> kitsune
+if tk=credit
+  kitsune: I shall be standing with the tanuki. If anyone asks, the seats were all taken.
+else
+  kitsune: Two teas. No, sit. Tonight I shall pour.[line11=soup? It will all be tea.]
+if line11=difficult
+  kitsune: I have read that I find you difficult. I do.
+if line11=list
+  kitsune: One thing is left on the list. It says "sit down". I have never crossed it out.
+>> kitsune stand
+> forgotten stool
+want forgotten: The usual, please.
+  sketch stool {forgotten}
+  hint You wrote it down on the hill: what they have, and that they wait.
+  hint The rice board and the kettle are both behind the counter.
+  hint A plain salt onigiri, or a cup of tea.
+  + onigiri_plain tea_cup
+    forgotten: [quality=2?...Yes. That's it. That's just how it was.][quality=1?...Yes. That's it.][quality=0?...Yes. It was always a bit different. That's it.]
+    if f_said=plate
+      forgotten: I could reach it. I liked you pushing it closer.
+  ~ *
+    forgotten: ...Mine's plainer.
+forgotten: They want me at the front this morning. I've never been in front. You can see it best from the hill.
+< forgotten
+if let_them
+  crane: Go on. We'll do the cups.[line11=spoons? And the spoons. I read it.]
+if coworker
+  if first=kasa
+    look crane
+    crane: You told the umbrella before me. It came upstairs to fetch me.
+  else
+    look crane
+  crane: She needs a name by morning. If it isn't yours... I'd like it to be mine.
+look backsoon
+use backsoon: Hang the sign | The parade goes over the hill. Hang the sign, and go up.
+phase break
+mood finale
+< all
+go hill: The steps up the hill are to the left of the shop.
+show parade
+if map_whole
+  _: The tanuki's map had two stools in this clearing. There's one stump.
+if yama
+  >> yamabiko hut
+  look yamabiko
+  _: Yamabiko has come to watch, too. "...Good evening."[line8=first? Nobody said it first.]
+  me: Good evening.
+  if seeds_to=yamabiko
+    yamabiko: ...They came up. ...came up...
+look stump
+use stump: Sit down | There's a tree stump by the path.
+fx parade
+if own:streetlights
+  _: Down in the street your lanterns are still lit. Somebody at the front bows to every one of them.
+_: There's the traveller. Haru is right behind them, keeping step.
+if line3=boo
+  _: "Boo," says the lantern, going past. "Sorry."
+if lantern_gift
+  _: The lantern has brought family. [lantern_gift=candle?A small flame, with his nose.:A matchbox, held as far away from himself as he can.]
+_: The one-eyed boy has brought tofu for everyone. Nobody ordered it.
+if kappa_sharp
+  _: The kappa doesn't bow. He's full to the brim.
+if tanuki_pays
+  _: The tanuki is walking behind the lantern, where the lantern can't see him.
+if futa=six
+  _: The long-haired lady goes by, eating. Both of her.
+if ura=told|ura_kept|line3=bottle
+  _: "Evening!" says the fisherman. "What year is it? No, don't tell me, I know this one!"[line3=bottle? He turns a bottle over, to check.]
+if line10=card
+  _: The fisherman waves to the postbox.
+_: The child in yellow goes by, nearly at the end.[!line1=coat? The coat's wet this time.]
+>> kasa far
+look kasa
+_: Your umbrella is last. It looks at the parade. It looks at you.
+if kasa=hand
+  _: You hold out your hand. It's thinking about it.
+if kasa=tease
+  me: You're still the worst umbrella I've ever seen.
+if kasa=water
+  _: There's a saucer waiting at home. It knows.
+_: There's still a gap in the parade, one person wide. Haru looks at it, and then up at you.
+_: It's getting light, and the inspector needs a name.
+ask _: Who gets the shop?
+  - I do. I'm staying
+    set ending=keep
+  - [coworker?The coworker:The regulars, between them]. I'm leaving for good, on the first train
+    set ending=pass
+  - Haru, until spring. I'm walking with the parade, and then I'm coming back
+    set ending=travel
+go shop: Go down and tell them.
+phase dawn
+mood dawn
+weather clear
+fx clear
+if yen>=1
+  look till
+  _: There's {yen} left in the till.
+  if paid_nurse|paid_futa|paid_student
+    _: There'd be more, but you kept telling people it was paid for.
+  ask _: It's the last morning. What's it for?
+    - Breakfast, for everybody
+      yen all
+      _: You put on all the rice there is. The tanuki counts heads, and gets a different number every time.
+    - The next bad winter
+      yen all
+      _: It goes in an envelope at the back of the drawer. You write "soup" on it.
+    - Hats for the statues
+      yen all
+      _: Six hats. And a seventh, in case.
+if ending=keep
+  >> clerk counter
+  >> inspector stand2
+  look inspector
+  inspector: It's light. Whose name am I writing?
+  me: Mine.
+  inspector: Good. I'd put it in pencil already.
+  look inspector
+  _: She holds out the board, and you sign. Your writing has started to lean a little to the left.
+  look clerk
+  _: Haru's on the customers' side of the counter, and doesn't know what to do with their hands.
+  want clerk: Is there... Could I have the egg?
+    hint Haru served this to him for years. Now it's their turn.
+    hint It's in the oden pot, brown all the way in. It rolls.
+    hint Ladle an egg and give it to Haru.
+    + oden_egg
+      sfx slurp
+      clerk: [quality=2?...So that's why he comes on Tuesdays.][quality=1?...It's brown all the way in. Nobody told me.][quality=0?...I used to break them, too. He never said a word.]
+    ~ oden_*
+      clerk: That's lovely. It's only that I made the egg all those years, and never sat down to one.
+    ~ *
+      clerk: No, no. I can wait, if the egg isn't ready.
+if ending=pass
+  if coworker
+    >> crane counter
+  else
+    >> student counter
+  >> inspector stand2
+  look inspector
+  inspector: It's light. Whose name am I writing?
+  me: [coworker?Hers. She's better at the till than I am.:All of theirs. The student's taking the early shift.]
+  inspector: [coworker?I'll use ink.:I'll need a longer line.]
+  if coworker
+    look crane
+  else
+    look student
+  _: [coworker?She:The student] ties on your apron. "Any advice?"
+  me: Someone always comes in.
+  me: I'll do the last page. Then I've got a train to catch.
+if ending=travel
+  >> clerk counter
+  >> inspector stand2
+  look inspector
+  inspector: It's light. Whose name am I writing?
+  me: Haru's. Until spring.
+  inspector: There's no box for "until spring". ...I'll draw one.
+  look clerk
+  clerk: I've got the shop. Go up and do the last page. They'll wait.
+if need=night
+  _: From outside, they all say good night, at different speeds.
+saw ending: The scroll is full. Somebody has glued in more pages.
+< all
+go room: Your room is up the stairs.
+use desk: Paint the last page | The last page is empty.
+end

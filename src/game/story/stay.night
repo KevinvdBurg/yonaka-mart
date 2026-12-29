@@ -1,0 +1,74 @@
+# s_<who>_<kind>: what somebody who sits by the window says about what is in their hands, when you go over and talk. Once each; after that there is only a happy noise. Kinds: cast/stay.ts.
+== s_nurse_hot
+nurse: Thirteen hours, and this is the first thing I've held that I don't have to write down.
+== s_nurse_sweet
+nurse: There's a whole corridor that isn't allowed these. I'll tell them it was dry.
+== s_nurse_wobble
+nurse: I've spent all day telling things to keep still.
+== s_taxi_hot
+taxi: I had a fare who blew on a soup all the way to the coast. Never drank it. Got out happy.
+== s_taxi_sweet
+taxi: The glovebox is full of these wrappers. That's the smell people ask about.
+== s_taxi_wobble
+taxi: Drove a wedding cake once. Same wobble. I took the corners like a hearse.
+== s_granny_hot
+granny: My feet have just heard there's something hot. News travels slowly down there.
+== s_granny_sweet
+granny: It's stuck to all three teeth. Leave me here. I'm in no hurry.
+== s_granny_wobble
+granny: It's been round the bowl twice. My husband danced like that.
+== s_baker_hot
+baker: My hands can't tell hot from warm any more. I go by other people's faces.
+== s_baker_sweet
+baker: Far too sweet. I'd never dare. I'm having all of it.
+== s_baker_wobble
+baker: If my bread did that, I'd bury it. Here it seems to be the idea.
+== s_singer_hot
+singer: Steam's good for the voice. I'm not saving it for anything.
+== s_singer_sweet
+singer: I had one of these before every show. There were nine shows.
+== s_singer_wobble
+singer: That's a better vibrato than mine.
+== s_student_hot
+student: I drank it too fast and now I can feel every single one of my teeth
+== s_student_sweet
+student: This is breakfast. Or it's Tuesday's dinner. I've sort of lost my place
+== s_student_wobble
+student: I've been looking at it for two whole pages and it hasn't looked away once
+== s_office_hot
+office: I had meant to catch the next train. I believe there's one after it.
+== s_office_sweet
+office: I buy one of these for my daughter most weeks. I'm afraid she's never seen one.
+== s_office_wobble
+office: I've found that if you wait, it stops by itself.
+# p_<one>_<other>: two lines in passing, when one of them sits and the other comes in. Once an evening at most, nobody has to press anything, and it does not matter which of the two sits.
+== p_nurse_student
+nurse: Nineteen hours. You?
+student: Twenty six but I was asleep for some of it
+== p_baker_taxi
+taxi: Who's out at this hour? Bakers and foxes.
+baker: The foxes buy more.
+== p_granny_office
+office: Good evening. I'm sorry, I took you for the postbox.
+granny: I've been called worse. What did you post?
+== p_nurse_taxi
+nurse: Is that your car on the pavement?
+taxi: It's having a lie-down.
+== p_baker_nurse
+baker: You're going to bed, and I'm getting up.
+nurse: Good morning, then. Good night.
+== p_singer_taxi
+taxi: I know that voice. Third floor, going up.
+singer: Fourth. It was always the fourth.
+== p_granny_singer
+granny: Sing something, then. Something with a tune.
+singer: That's what the lift people said.
+== p_baker_granny
+granny: Your crusts had one of my teeth.
+baker: I know. You brought it in to show me.
+== p_baker_singer
+singer: Do you hum to the dough?
+baker: Only to the milk bread. The rest can manage.
+== p_office_taxi
+taxi: Home, or just round?
+office: Round, I think. If it's no trouble.

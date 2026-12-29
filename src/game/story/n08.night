@@ -1,0 +1,191 @@
+== n8 Special Delivery
+weather drizzle
+mood dusk
+_: The floor's warm. The pot is right under it.
+call n8_page
+if line7
+  _: In crayon, under yours: "[line7=money?He can. I was watching.][line7=hm?She does that when she's losing.][line7=garlic?That was me. I blamed him.][line7=tofu?He wrote it on his hand.][line7=echo?Once is plenty.]"
+go shop: The shop is downstairs.
+prep
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood evening
+>> crane stand2
+> office
+office: My daughter rang. We talked for nine minutes. I didn't know I had nine minutes in me.
+if office_hands
+  office: The other hand had one of your [office_hands=cup?hot cups:steamed buns] in it. I was all right.
+want office: The usual, you know. And after that, something else. I decided on the bus.
+  scroll The usual first. And after that, something else. I decided on the bus.
+  hint He starts every visit the same way.
+  hint Ladle from the egg corner of the pot.
+  hint Oden with egg. He always reaches for the mustard.
+  beside mustard
+    office: [mustard?On the side. ...Yes. Thank you.:On the side, please. People will just put it on.]
+    set mustard
+  + oden_egg
+    office: [quality=2?Look at the colour of that. To nine minutes.][quality=1?To nine minutes.][quality=0?It's got a dent. I've sat on a bus next to worse. To nine minutes.]
+  ~ *
+    office: Egg first. Then the something else.
+sfx slurp
+want office: What you gave that student, for chapter two. I think I've passed, too.
+  sketch laugh
+  hint The student came in out of the snow and wanted the silliest thing here.
+  hint It has to shake. Try the cold case, or the corners of the oden pot.
+  hint A custard pudding, or konnyaku.
+  + pudding
+    office: Oh, that's right. She used to have these.
+  + oden_konnyaku
+    office: [quality=2?It's laughing at me. I'll ring her back and tell her.][quality=1?It wobbles. I'm fifty-one. ...It really wobbles.][quality=0?It's broken in two, and both of them wobble. Even better.]
+  ~ *
+    office: Did the student laugh at that? They told me they laughed.
+if beside:mustard
+  lay mustard
+  office: You moved it closer. I'd only have reached.
+crane: What did you say to her, for nine minutes?
+office: I asked what she'd had for supper. That was the first minute.
+crane: And the other eight?
+office: She asked me.
+< office
+call m_tani
+orders 0
+phase two
+fx two
+mood two
+show soup_note
+look soup_note
+_: There's a leaf on the counter, with a pebble on it. "SOUP. ...soup... PLEASE COME UP."
+if coworker
+  crane: You should go. There's a flask by the pot. I'll be in the back, so hang the sign.
+look broth
+use broth: Fill the flask | The leaf asked for soup. There's a flask by the oden pot.
+hide soup_note
+do pour_flask
+_: It's warm right through the lid. You carry it in both hands.
+give soup_flask
+use backsoon: Hang the sign | You're taking the soup out. Hang the sign first.
+phase break
+mood outside
+go stop: The clerk's note says the train comes if you're carrying soup. The railway stop is at the right-hand end of the street.
+wait 2
+sfx train
+show train
+look train
+wait 2
+use train: Get on | There's a train standing at the platform.
+fx train
+look board
+wait 6
+look suitcase
+_: Green velvet seats. The other passengers are mostly luggage.
+set ride=sea
+look carriage_window
+wait 5
+wait 4
+look suitcase
+ask _: There's an old suitcase on the seat opposite.
+  - Ask it where it's going
+    _: It doesn't answer. It looks like something that's been asked not to say.
+    set ride=lamp
+    weather snow
+    look carriage_window
+  - Look out of the window
+    look carriage_window
+    set ride=window
+    weather snow
+    _: The sea goes past, and then the sky. A long way down, one shop has its lights on.
+  - Shut your eyes
+    _: The wheels go quiet. There can't be any rail under them now.
+    set ride=eyes
+    weather snow
+    look carriage_window
+wait 5
+wait 4
+wait 5
+look board
+wait 4
+wait 5
+wait 4
+wait 6
+set ride=halt
+use train: Get off | The train has stopped. Its doors are open on the platform side.
+go hill: Get off where the train stops.
+hide train
+show halt
+>> yamabiko hut
+look yamabiko
+_: The hut is dark. Yamabiko is outside it, because Yamabiko doesn't fit in.
+want yamabiko: ...You came up. ...came up...
+  scroll Yamabiko asked for soup, and you came up.
+  hint The leaf on the counter asked for soup.
+  hint You filled something at the oden pot before you left.
+  hint Give Yamabiko the flask of soup.
+  + soup_flask
+    me: It's still warm.
+    yamabiko: ...still warm.
+    sfx pour
+    _: Yamabiko drinks. You can hear it going down, all the way.
+  ~ seeds
+    take seeds
+    set seeds_to=yamabiko
+    yamabiko: ...Thank you. ...thank you...
+    _: That's what it says on the packet.
+  ~ *
+    yamabiko: ...Soup? ...soup?
+yamabiko: ...The last one brought soup too. Then went on. I called and called. ...and called...
+yamabiko: ...I only say things back. ...say things back...
+ask yamabiko: ...Nobody says the first thing. ...the first thing...
+  - "Good evening. I'm glad you're here."
+    set yama=glad
+    yamabiko: ...I'm glad you're here.
+  - Light the lamp in the hut
+    set yama=lamp
+    yamabiko: ...Oh. ...oh...
+  - "Come down some time. There's a stool for you."
+    set yama=stool
+    yamabiko: ...I would break it. ...break it...
+    me: There's a floor, too.
+saw echo: The last clerk brought soup up here too, and then went on.
+look shrine
+use shrine: Look at the shrine | There's a bit of paper tucked into the little shrine.
+_: It's a delivery slip. "To: whoever is cold. From:" and then nothing.
+saw slip: A delivery slip in the shrine. "To: whoever is cold." No sender.
+yamabiko: ...Shop's just down there. ...just down there...
+me: I came by train.
+yamabiko: ...Everyone does. ...everyone does...
+< all
+go shop: Walk down. The shop is at the bottom of the hill.
+hide halt
+weather drizzle
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+_: The ceiling creaks. Something very large is being careful on the roof.
+sfx unfold
+unlock lookout
+show parade
+_: The giant holds his lantern up high this morning, so they can see it from the mountain.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - The office worker talked to his daughter for nine minutes
+    set line8=nine
+    saw mine_8: The office worker talked to his daughter for nine minutes.
+  - Yamabiko never says anything first
+    set line8=first
+    saw mine_8: Yamabiko never says anything first.
+  - Mr. Tani on the third floor would know the wrong marble
+    set line8=tani
+    saw mine_8: Mr. Tani on the third floor would know the wrong marble.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+# The page is downstairs tonight. A save that waited at the desk comes here as well.
+== n8_page
+go shop: The shop is right under your feet.
+>> crane stand2
+look broth
+clerk delivery: Soup for the mountain. Keep the flask upright. The train will come if you're carrying it. Don't ask it where it's going.
+use desk: Read the page by the pot | Tonight's page is on the counter, by the oden pot.
+set stirs=crane
+crane: I read it first. It said soup, so I put the pot on early.
+set !stirs
+< crane back

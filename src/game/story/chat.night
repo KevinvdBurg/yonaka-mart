@@ -1,0 +1,41 @@
+# c_<who>_<night>: what somebody says who only sits or stands about in the shop, one line at a time, when you walk up to them (engine.ts, chat).
+# Nobody waits for these. Choices from earlier nights come back here.
+== c_student_2
+student: Chapter two's worse sitting down.
+== c_crane_7
+crane: I've been reading the labels. There are four kinds of soap. Who needs four?
+crane: [crane=rest?You told me to rest first. I've decided this counts.:My arm's much better. It only complains before rain.]
+== c_crane_8
+crane: I can hear the kettle thinking.
+crane: [crane_kind?My feet still hurt from the dancing. I've been hoping someone would ask.:I heard you all outside at the festival. I liked hearing it from in here.]
+== c_crane_10
+crane: That's the wrong wind for December. It smells like somebody's father.
+crane: [crane_sorry?You knock on everything now. You knocked on the fridge.:I'm teaching the umbrella to wait its turn. It's never had one before.]
+== c_crane_11
+crane: Come round to this side. He's been practising his welcome since four.
+== c_student_11
+student: It's fine. I did say I'd be like a plant.
+== c_crane_12
+crane: [line6=sorry?You wrote that I apologised for coming in. ...Sorry about that.:Hello. I've been practising that.]
+crane: I've read the fax again. It doesn't get any longer.
+crane: [line9=knock?It says that I weave with the door shut. I've left it open since. It's draughty.:I've left the loom alone tonight. My hands want to be down here.]
+crane: I dusted the stool at the end. Nobody sits there. It seemed rude not to.
+crane: [mydish=egg?There's an egg under the counter with your name on it. It bounced, but it's yours.:There's a plate under the counter for you. You never ask, so I haven't either.]
+== c_inspector_12
+inspector: [line5=umbrella?I've brought an umbrella. Somebody had written it down.:I've brought an umbrella. I left it on the bus.]
+inspector: Don't mind me. I'm off duty. I've never been off duty. It's very quiet.
+inspector: [insp_circle?I waved at a man on the bus. He waved back. I've no idea who he was.:I keep counting things. Two doors. Nine lamps. I'll stop.]
+== c_clerk_14
+clerk: I never once sat on this side. It's lower than I thought.
+clerk: You've moved the tea towels. ...No, it's better. It's annoying, but it's better.
+clerk: [line12=box?The third box is empty now. She's keeping a biscuit in it.:I looked in the third box. She's keeping a biscuit in it.][line10=sums? I'm still no good at sums.]
+== c_inspector_14
+inspector: I've brought two pens, in case.
+inspector: [line5=form?There's a new line on the form. "Has the inspector eaten?":I checked the form. There's still nothing on it about supper.]
+== c_tanuki_14
+tanuki: Don't look round. Is she looking? Don't look.
+tanuki: [line5=suit&hide_tanuki=mascot?That suit kept my leaflet. I saw it in her folder.][line5=suit&!hide_tanuki=mascot?I'm not quiet in front of suits. I'm SAVING it.][!line5=suit?That suit's all right. Don't tell her I said so.]
+tanuki: [line12=cloth?You wrote that he wasn't there. He was a perfect medium.:I've still got the last of that cloth. I'm not selling it.]
+== c_kitsune_14
+kitsune: I am not waiting. I am standing where he can see me.
+kitsune: [patient?You once said "when you're ready". I was ready for some time. I was enjoying it.:He has brushed his hat. I shall not mention it.]

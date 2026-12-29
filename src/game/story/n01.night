@@ -1,0 +1,218 @@
+== n1 Six Hats
+weather rain
+mood dusk
+me: First night with the keys. The last clerk left me a kettle, a lease and half a scroll.
+look hook
+use hook: Take your scarf | Your scarf is on the hook by the mirror.
+sfx cloth
+give scarf
+look mirror
+use mirror: Look in the mirror | The mirror is next to the hook.
+_: Red wool. There's a dropped stitch near one end.
+clerk raincoat: Yellow raincoat. Third night. Never buys anything.
+look desk
+use desk: Read the scroll on the desk | The scroll is on the low desk under the window.
+_: The clerk's handwriting leans hard to the left.
+look door
+go shop: The shop is downstairs. The door is across from the desk.
+call n1_first
+prep
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+sfx flip
+phase evening
+mood evening
+> office
+office: Evening. You're the new one. You have the face of someone who's still reading the manual.
+want office: Oden, please. The egg. This place has been dark since last winter. I've thought about that egg every Tuesday.
+  hint The pot on your counter keeps one kind to each corner.
+  hint Turn to the egg corner and dip the ladle.
+  hint Oden with egg.
+  + oden_egg
+    sfx slurp
+    office: [quality=2?That's it. That's exactly the egg.][quality=1?There it is. Brown all the way in.][quality=0?It's lost a corner. I didn't know an egg had corners.]
+  ~ oden_*
+    office: That's a fine piece of oden. It isn't the egg, though. I'd feel disloyal.
+  ~ *
+    office: I'm sure that's very good. I was hoping for something that floats.
+ask _: He looks at the bowl, and then at the pot of mustard.
+  - "Mustard?"
+    set mustard
+    office: On the side, please. People will just put it on.
+  - Leave him to it
+    office: I'll reach over. Don't mind me.
+office: Wind's been a menace. Took the hats clean off the old statues by the bridge.
+office: Six of them, out in this. The last clerk used to see to it. What was the name? I had it a minute ago.
+saw hats: The wind took the hats off the six old statues by the bridge.
+office: Well. Good night, then.
+< office
+orders 1
+phase two
+fx two
+mood two
+>> kasa stand
+look kasa
+sfx umbrella
+_: There's one umbrella too many by the door. It has an eye, and it's pretending it hasn't.
+> tanuki
+tanuki: Good evening, good evening! What a shop! What a price, whatever it is.
+tanuki: I'll have eleven of those, the big one, and whatever that lady's having.
+_: There is no lady.
+tanuki: And here's the money. Crisp. Fresh. Practically still growing.
+_: Five leaves. One of them has a caterpillar on it.
+ask tanuki: Shall we say, paid in full?
+  - Take the leaves
+    set tanuki=accept
+    tanuki: ...Really?
+    tanuki: I mean, naturally. A pleasure to deal with a professional. I'll just take the one cracker, then.
+  - "I'm sorry. I can't take leaves."
+    set tanuki=refuse
+    tanuki: Can't! No. Of course. It was a test, and you've passed, and I'm leaving.
+    < tanuki
+    wait 2
+    > tanuki
+    tanuki: One coin. Real. It's been in the family since this morning.
+    ask tanuki: What does it buy?
+      - "A seat by the window."
+        tanuki: ...That's the best seat in the place. For five yen. You need help with this shop.
+        give coin
+      - "Two rice crackers and good manners."
+        tanuki: I'll take the crackers.
+        give coin
+  - "Leaves, no. What else have you got?"
+    set tanuki=barter
+    tanuki: Now THAT is a question. I've got a map. Drew it myself. It shows the short way to the bridge.
+    tanuki: North is wherever I was standing.
+    give map_sketch
+< tanuki
+> child
+look child
+_: It's pouring outside, and the raincoat is dry.
+saw stonefeet: A child in a yellow raincoat. It was pouring outside, and the coat was dry.
+want child: Something for my friend. He's cold.
+  hint The office worker said the wind took the old statues' hats.
+  hint Look for headwear on the shelf with the towels and candles.
+  hint A knitted hat.
+  + hat_knit
+    child: That's the right sort.
+  ~ coffee_cup tea_cup
+    child: He can't hold it.
+  ~ umbrella_red umbrella_blue umbrella_clear
+    child: He'd like that. But he has no hands.
+  ~ scarf
+    child: That's yours. You'd be cold.
+  ~ gloves {tried=umbrella_red|tried=umbrella_blue|tried=umbrella_clear}
+    child: He has no hands. I said.
+  ~ gloves
+    child: He has no hands. I said.
+    _: The child had not said.
+  ~ blanket towel
+    child: That's for all of him. It's only his head.
+  ~ oden_* nikuman bento_hot
+    child: He only eats what people leave him. It's his head that's cold.
+  ~ *
+    child: That's not warm.
+child: I counted your shelf. There's five.
+child: ...There's six of them.
+give hat_bundle
+saw five: Six statues. The shop had five hats.
+child: I'll show you where they live.
+< child
+look backsoon
+use backsoon: Hang the sign | You're going out. The sign on the door can say "back soon".
+phase break
+mood outside
+ask _: Wet stone prints lead off toward the bridge. The other way, one lamp is on at the railway stop.
+  - Follow the prints
+    set lead=bridge
+  - Look at the railway stop first
+    set lead=stop
+    go stop: The railway stop is at the right-hand end of the street.
+    look locker
+    _: The clock is right. One of the lockers won't quite shut.
+    use locker: Open the locker | One of the lockers is standing open.
+    give locker_tag
+    saw locker: Locker 6 at the railway stop. A tag in the clerk's handwriting: "Back by spring."
+    _: A luggage tag, in the clerk's handwriting. 春, and under it, "Back by spring." It's December.
+go bridge: The prints go to the bridge, at the left-hand end of the street.
+>> child far
+look statue2
+use ivy: Pull off the ivy | The statues are by the water, under the ivy.
+sfx leaf
+statues
+if six
+  set night1=done
+  wait 1
+  look statue5
+  < child fade
+  wait 1
+  saw smile: All six statues had something on their heads. The child was gone, and no prints led away.
+  _: The child has gone. There are no prints leading away.
+else
+  child: ...That's nearly everyone.
+  < child fade
+  saw nearly: One of the statues by the bridge still has a bare head.
+go shop: The shop is back the way you came.
+sfx chime
+look till
+use till: Close the till | The night's takings are still in the till.
+phase dawn
+mood dawn
+if six
+  weather clear
+  show footprints
+  look door
+  _: The rain has stopped. Stone footprints come in at the door, go up to the counter and go out again.
+  sfx unfold
+  unlock garden
+  show till_seeds
+  look till_seeds
+  saw garden: A moss garden grew on the roof before breakfast. The packet of seeds by the till says "thank you".
+  give seeds
+  _: There's a packet of seeds by the till. It says "thank you".
+  if scarf_given
+    clerk scarf: I gave him my scarf too.
+    _: It's wrapped in a page of the scroll, in the clerk's writing. "I gave him my scarf too."
+else
+  weather clear
+  look door
+  _: The rain has stopped. Somebody knocks, low down on the door. When you look there's nobody.
+if tanuki=accept
+  show till_leaf
+  look till_leaf
+  give leaf_umbrella
+  _: By the till there's a leaf, folded into a tiny umbrella.
+look window
+_: There are drums coming down the street.
+use window: Sit by the window | You can see the street from the window seat.
+show parade
+_: The clerk kept count of them in the margins of the scroll. Beside a drawing of a snail it says "Last again."
+me: Bed, then.
+look stairs
+go room: Your room is up the stairs, behind the counter.
+ask _: What goes in the margin?
+  - The office worker thinks about an egg every Tuesday
+    set line1=egg
+    saw mine_1: The office worker thinks about an egg every Tuesday.
+  - The child in yellow is always dry
+    set line1=coat
+    saw mine_1: The child in yellow is always dry.
+  - The man with the leaves looked surprised when I took them {tanuki=accept}
+    set line1=leaf
+    saw mine_1: The man with the leaves looked surprised when I took them.
+  - The man with the leaves has one real coin {tanuki=refuse}
+    set line1=coin
+    saw mine_1: The man with the leaves has one real coin.
+  - For the man with the leaves, north is where he's standing {tanuki=barter}
+    set line1=north
+    saw mine_1: For the man with the leaves, north is where he's standing.
+use desk: Paint tonight's page | The scroll is on the desk, and tonight's page is empty.
+end
+# The first guest does not wait outside: in, onto the mat, and over to the window. He says where the list is.
+== n1_first
+set stirs=office
+>> office far
+office: I saw the light on. I'll drip on the mat for a minute, if I may. I'm only wet on the one side.
+>> office seat
+look slip
+office: Do your kettle, I'm in no state to hurry. The last one kept a list, there by the steamed buns.
+set !stirs

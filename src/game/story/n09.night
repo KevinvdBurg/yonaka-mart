@@ -1,0 +1,171 @@
+== n9 Nobody Tonight
+show register
+weather still
+mood silence
+call n9_hush
+call n9_page
+if line8
+  _: In crayon, under yours: "[line8=nine?I've got ten.][line8=first?I do.][line8=tani?Tell him it's mine.]"
+go shop: The shop is downstairs.
+prep
+use sign: Turn the sign | The sign on the door still tells the street we're closed.
+phase evening
+mood silence
+>> crane stand2
+wait 3
+crane: Nobody's coming, I think. I'll be in the back. Sit down for once. The seat by the window is still warm.
+< crane back
+look seat
+use seat: Sit down | The coworker told you to sit. There's a seat by the window.
+_: The fridge clicks off.
+show goods_turned
+sfx drop
+look shelf
+_: Something moved, over by the shelves.
+use shelf: Look at the shelf | It came from the shelves on the left, seen from the door.
+_: Every packet on the shelf has been turned to face the wall. One rice cracker is missing.
+saw facing: Every packet on the shelf had been turned to the wall. One rice cracker was gone.
+do turn_packets
+hide goods_turned
+_: The last one turns round by itself.
+phase two
+fx two
+mood two
+show stock_ajar
+look stockroom
+_: The stockroom door is open a crack. It was shut a minute ago.
+use stockroom: Look inside | The stockroom is behind the counter, at the far end from the stairs.
+>> zashiki stockroom
+zashiki: You looked.
+if line8
+  zashiki: You leave room under your lines. I used it.
+zashiki: The last one only ever left the light on for me. Very polite. Very boring.
+ask zashiki: I live here. You work here. Don't get them mixed up.
+  - "What are the house rules?"
+    set zashi=rules
+    zashiki: No whistling. No moving the third box. And somebody has to lose at cards.
+  - "Would you like to swap?"
+    set zashi=swap
+    zashiki: I'd be VERY good at it. I'd sell everybody the wrong thing on purpose.
+  - "Are you the one eating the rice crackers?"
+    set zashi=cracker
+    zashiki: I'm the LUCK. Luck eats.
+want zashiki: I'll stay. But I want something from the shop, and I'm not saying what. I'm only looking at it.
+  hint Think what a child would pick: something sweet, or something noisy.
+  hint Something sweet and cold, or something that rings.
+  hint Ramune or a pudding. Dango or a small bell would do too.
+  + ramune
+    zashiki: The marble's mine. You can have the drink back.
+  + pudding dango pan_melon mikan
+    zashiki: ...How did you know? I was looking at the wrong one on purpose.
+  + bell
+    zashiki: I'll ring it when you're wrong.
+  ~ *
+    zashiki: Colder.
+saw zashiki: A child in the stockroom. She says she lives here, and I work here.
+set zashiki_friend
+zashiki: You turned them all back. I counted.
+zashiki: Here's a secret, so we're even. Hold the staff register up to a lamp. I never said anything.
+< zashiki fade
+show workroom_shut
+look workroom_shut
+_: Click, and slide. Click, and slide. It's coming from the back room, by the stairs.
+hide stock_ajar
+crane: Please don't open the door until I'm finished. It isn't a secret. It just isn't ready.
+use stairs: Listen at the door | The noise is coming from the back room, by the stairs.
+_: A white feather pokes out under the door. The clicking is getting slower.
+ask _: The door isn't locked.
+  - Open it
+    set crane_door=open
+    sfx door
+    hide workroom_shut
+    show workroom_open
+    look workroom_open
+    _: A loom. And the shadow of a tall white bird, with its beak in its own wing.
+    >> crane workroom
+    look crane
+    _: Then it's her, in the doorway.
+    crane: ...In the story, this is where I leave.
+    ask crane: Everyone knows that story.
+      - "I'm sorry. I should have knocked."
+        set crane_sorry
+        crane: Yes. You should.
+        crane: ...Next time, then.
+      - "That's your own wing."
+        set crane_sorry
+        crane: I didn't know how else to say thank you.
+        me: You could say thank you.
+        crane: ...Thank you.
+    saw crane_open: I opened the door. A loom, a tall white bird, and then her.
+    < crane fade
+    hide workroom_open
+  - "There's tea out here, when you want it."
+    set crane_door=wait
+    _: The clicking stops.
+    crane: ...In a moment.
+    _: It starts again, slower.
+    saw crane_wait: I didn't open the door. I told her there was tea.
+  - Knock. "You've done enough for tonight."
+    set crane_door=wait
+    crane: ...Have I?
+    _: The loom stays quiet after that.
+    saw crane_wait: I knocked, and didn't go in. She stopped for the night.
+if crane_door=wait
+  hide workroom_shut
+look backsoon
+use backsoon: Hang the sign | Nobody has come all night. You may as well hang the sign.
+phase break
+mood tender
+look photos
+use photos: Hold up the register | The child said to hold the staff register up to a lamp. It's on the wall behind the counter.
+hide register
+show register_lit
+look photos
+_: With the lamp behind it, you can see where the pen pressed. You can nearly read it.
+_: There's a pencil line round the hole, to keep the knife straight. Beside it, very small: "cut here". The handwriting leans hard to the left.
+saw selfcut: "Cut here", in pencil, beside the hole in the register. The writing leans to the left.
+use till: Close the till | There's nothing in the till tonight. Close it anyway.
+phase dawn
+mood dawn
+unlock weaving
+sfx unfold
+>> crane counter
+if crane_door=open
+  crane: I'm going to use wool from now on. It turns out you can buy it.
+else
+  crane: It's finished. It's only a cloth. It's for you.
+  give cloth_crane
+  _: It's white, with one red thread. It's still warm.
+  set crane_gift
+< crane seat
+show parade
+_: The child in the stockroom sleeps through the whole parade, drum and all.
+go room: Your room is up the stairs.
+ask _: What goes in the margin?
+  - The child in the stockroom counts after me
+    set line9=counts
+    saw mine_9: The child in the stockroom counts after me.
+  - The coworker weaves with the door shut
+    set line9=knock
+    saw mine_9: The coworker weaves with the door shut.
+  - Whoever cut out the name drew round it first
+    set line9=ruler
+    saw mine_9: Whoever cut out the name drew round it first.
+use desk: Paint tonight's page | Tonight's page is empty.
+end
+# No sound at all, until the clock goes again.
+== n9_hush
+set clock_stopped
+_: It's the quiet that wakes you. Even the clock has stopped.
+go shop: The clock hangs over the shop door.
+look clock
+use clock: Knock on the wall | The clock hangs over the shop door. Stand under it, and knock on the wall.
+set !clock_stopped
+wait 1.5
+mood dusk
+_: It goes again. The damp had got into the works.
+# The page is downstairs tonight. A save that waited at the desk comes here.
+== n9_page
+clerk quiet: On quiet nights, count the onigiri. Then count them again.
+go shop: Tonight's page is down in the shop.
+use desk: Read tonight's page | Tonight's page is on the counter at the back, by the fax machine.
