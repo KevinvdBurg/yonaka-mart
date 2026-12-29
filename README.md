@@ -2,7 +2,7 @@
 
 <h1 align="center">Yonaka Mart 夜中マート</h1>
 
-<p align="center">You run a small Japanese corner shop at night. At two o'clock the yokai come in.</p>
+<p align="center">A game about working the night shift in a small Japanese corner shop. Some of the customers are yokai.</p>
 
 <p align="center">
 <b><a href="https://github.com/KevinvdBurg/yonaka-mart/releases/latest/download/yonaka-mart.zip">Download the game</a></b> (173 MB, free)
@@ -28,9 +28,9 @@ You can change the keys and the size of the text, and play with a controller. Yo
 
 ## The game
 
-The last clerk left you a kettle, a lease and half a scroll. An office worker comes for an egg he has missed since last winter. A tanuki orders eleven of something and pays in leaves. The umbrella by the door has an eye and hopes you won't mention it.
+You take over the night shift from a clerk who left. You make coffee, serve oden, sweep snow off the step and get to know the customers. One is an office worker who comes in for an egg. Another is a tanuki who tries to pay with leaves.
 
-You ladle oden, pour coffee, sweep snow off the step and find out who everybody is. There are fourteen nights, about an hour and a half in all. You can't lose, and nobody minds how long you take.
+There are fourteen nights and it takes about an hour and a half. You can't lose and there are no timers.
 
 | | |
 |---|---|
